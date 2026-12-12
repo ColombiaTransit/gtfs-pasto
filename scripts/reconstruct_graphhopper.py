@@ -167,9 +167,9 @@ def seam_angle(a,b):
     if n<1e-9:return 0.
     return math.degrees(math.acos(float(np.clip(np.dot(v,w)/n,-1,1))))
 
-def route(session,url,points,seam_avoid=()):
+def route(session,url,points,seam_avoid=(),ranges=None):
     reports=[];joined=None;previous=None;review=[]
-    for start,end in chunk_ranges(len(points),seam_avoid=seam_avoid):
+    for start,end in (ranges if ranges is not None else chunk_ranges(len(points),seam_avoid=seam_avoid)):
         try:
             line,report=request_chunk(session,url,points[start:end])
         except RoutingError as exc:
@@ -260,6 +260,20 @@ def main():
                     if abs(delta)>max(500,fix[1]*.1):
                         r["status"]="road_candidate_review"
                         r["review_reasons"]=sorted(set(r["review_reasons"]+["large_length_change_after_seam_shift"]))
+            if pid=="1000000397" and (lo,hi)==(58,61) and line is not None and r["status"]=="road_candidate_review":
+                # The isolated 1025 -> 1020 probe was only 10m. Try a split
+                # at 1025, retaining the original unless all existing QA
+                # checks (including turn angle) pass and length improves.
+                alt,check=route(session,url,points[lo-1:hi],ranges=[(0,3),(2,4)])
+                selected=bool(alt is not None and check["status"]=="road_candidate_checked"
+                              and check["length_m"]<r["length_m"]-500)
+                original={"length_m":r["length_m"],"review_reasons":r["review_reasons"]}
+                alternative={"status":check["status"],"length_m":check.get("length_m"),
+                             "review_reasons":check.get("review_reasons",[]),"reason":check.get("reason"),
+                             "chunks":check.get("chunks",[])}
+                if selected:
+                    line,r=alt,check
+                r["c12_context_probe"]={"selected_split":selected,"original":original,"alternative":alternative}
             result={"pattern_id":pid,"route":name,"scope":"local" if window else "full",
                     "stop_range":[lo,hi],**r}
             results.append(result)
