@@ -14,7 +14,16 @@ def main():
         count=int(n.get("totalNotices",len(n.get("sampleNotices",[])) or 1))
         severity=n["severity"]
         counts[severity]+=count
-        codes.append({"code":n["code"],"severity":severity,"count":count})
+        row={"code":n["code"],"severity":severity,"count":count}
+        if n["code"] in ("decreasing_or_equal_stop_time_distance","stops_match_shape_out_of_order","stop_too_far_from_shape"):
+            # Retain diagnostic identifiers and sequence numbers, not raw
+            # coordinates or arbitrary source text.
+            samples=[]
+            for sample in n.get("sampleNotices",[])[:20]:
+                samples.append({k:v for k,v in sample.items() if isinstance(v,(str,int,float)) and
+                    any(key in k.lower() for key in ("tripid","shapeid","stopid","sequence","row","distance"))})
+            row["diagnostic_samples"]=samples
+        codes.append(row)
     summary={"validator_version":"8.0.1","exit_code":a.exit_code,"counts":dict(counts),
              "notices":codes,"research_only":True}
     a.out.write_text(json.dumps(summary,indent=2))
