@@ -8,7 +8,8 @@ Research and GTFS Static generation for the SETP bus network in Pasto, Colombia.
 - [Road reconstruction run #5](https://github.com/ColombiaTransit/gtfs-pasto/actions/runs/48986213758): all 87 source patterns have geometry candidates, 71 without geometric QA warnings and 16 requiring review.
 - [Service window semantics](research/schedule-semantics.md), [operator evidence](research/operator-schedule-evidence-2026-12-12.md), [partial-trip audit](https://github.com/ColombiaTransit/gtfs-pasto/actions/runs/48985957439): 36 of 41 marked patterns are exact partial stop sequences, 8 of 20 published early departures have unique candidate mappings.
 - [Runtime and frequency scenario](research/runtime-frequency-scenario.md): explicit estimates only, not a verified timetable.
-- Internal GTFS builder and MobilityData 8.0.1 validation added. First integrated validation pending.
+- [Validated editor preview, run #11](https://github.com/ColombiaTransit/gtfs-pasto/actions/runs/48988548488): 25 route variants, 85 of 87 patterns (40 of 41 marked), 759 stops, 438 trip templates, 428 frequency rows; zero MobilityData 8.0.1 errors, 451 mixed-case and four stop-order warnings. [Download editor artifact](https://github.com/ColombiaTransit/gtfs-pasto/actions/runs/48988548488/artifacts/16622543812).
+- Tesa's existing 15/20/20/20-minute scenario retained by maintainer decision; the 2022 fleet is a diagnostic only. The two missing-window patterns (E01 1000000382 and E06 1000000310) and C12-B stop-order warnings remain under review.
 
 ## Workflows
 
