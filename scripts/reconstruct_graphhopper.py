@@ -30,6 +30,13 @@ LOCAL={
     "1000000388":("C1",88,[(1,5)]),
     "1000000366":("C15",86,[(40,45)]),
 }
+# Run 48983934866: both historical splice attempts exceeded the 2m seam gate.
+# Preserve local diagnostics, but calculate an independent whole-pattern option.
+FULL_FALLBACK={
+    "1000000385":("C2",62),
+    "1000000397":("C12 - A",61),
+}
+EXPECTED_WINDOWS=sum(len(s[2]) for s in LOCAL.values())+len(FULL)+len(FULL_FALLBACK)
 # Pinned observations from successful run 48980958924. Move only the
 # identified seam by one stop; the affected next request has nine points.
 SEAM_FIXES={
@@ -243,7 +250,7 @@ def main():
     for entry in json.loads((a.current/"rutas.json").read_text()):
         r=entry["record"];rows[str(r["JRNYPATTRN_ID"])].append(r)
     results,features,probes=[],[],[]
-    for pid,spec in {**FULL,**LOCAL}.items():
+    for pid,spec in [*FULL.items(),*LOCAL.items(),*FULL_FALLBACK.items()]:
         name,n,*window=spec
         records=sorted(rows[pid],key=lambda r:int(r["VEH_VIA_SEQ"]))
         if len(records)!=n or any(r["ROUT_NM"]!=name or "MV" in (str(r["JRNYPATTRN_NM"])+" "+str(r["ADDR"])).upper() for r in records):
@@ -274,6 +281,24 @@ def main():
                 if selected:
                     line,r=alt,check
                 r["c12_context_probe"]={"selected_split":selected,"original":original,"alternative":alternative}
+            if pid in FULL_FALLBACK and not window and line is not None:
+                # A fallback is not the historical route. Try moving only
+                # observed reversing chunk boundaries, retaining the best
+                # QA candidate without hiding any remaining warning.
+                reversing=tuple(c["stop_range"][0] for c in r["chunks"] if c.get("seam_angle_deg",0)>150)
+                if reversing:
+                    alt,check=route(session,url,points,seam_avoid=reversing)
+                    selected=bool(alt is not None and
+                                  len(check.get("review_reasons",[]))<len(r.get("review_reasons",[]))
+                                  and abs(check["length_m"]-r["length_m"])<=max(500,r["length_m"]*.1))
+                    original={"length_m":r["length_m"],"review_reasons":r["review_reasons"]}
+                    if selected:
+                        line,r=alt,check
+                    r["fallback_seam_probe"]={"shifted_ordinals":list(reversing),"selected":selected,
+                        "original":original,"alternative_status":check["status"],
+                        "alternative_length_m":check.get("length_m"),"alternative_reasons":check.get("review_reasons",[])}
+                r["status"]="road_candidate_review"
+                r["review_reasons"]=sorted(set(r.get("review_reasons",[])+["full_reconstruction_after_failed_historical_seam"]))
             result={"pattern_id":pid,"route":name,"scope":"local" if window else "full",
                     "stop_range":[lo,hi],**r}
             results.append(result)
@@ -286,7 +311,7 @@ def main():
                 break
         if results[-1].get("reason") in ("HTTP_401","HTTP_403","HTTP_429","router_connection_failure"):
             break
-    if len(results)==13:
+    if len(results)==EXPECTED_WINDOWS:
         for pid,(lo,hi,previous_m) in DETOUR_PROBES.items():
             ordered=sorted(rows[pid],key=lambda r:int(r["VEH_VIA_SEQ"]))
             pair=ordered[lo-1:hi]
@@ -298,11 +323,11 @@ def main():
             print("PASTO_DETOUR",json.dumps(p,ensure_ascii=False),flush=True)
     a.out.mkdir(parents=True,exist_ok=True)
     a.temporary.mkdir(parents=True,exist_ok=True)
-    (a.out/"graphhopper-report.json").write_text(json.dumps({"profile":"bus","expected_windows":13,
+    (a.out/"graphhopper-report.json").write_text(json.dumps({"profile":"bus","expected_windows":EXPECTED_WINDOWS,
         "attempted_windows":len(results),"results":results,"detour_probes":probes,
         "limitations":"Road routing through source stops only. No official corridor, current service, boarding or timetable approval. Driving times exclude dwell and traffic. No raw stop or path coordinates in artifact."},ensure_ascii=False,indent=2))
     (a.temporary/"graphhopper-candidates.geojson").write_text(json.dumps({"type":"FeatureCollection","features":features}))
-    if len(results)!=13 or all(r["status"]=="blocked" for r in results):
+    if len(results)!=EXPECTED_WINDOWS or all(r["status"]=="blocked" for r in results):
         raise SystemExit("Road reconstruction incomplete or all windows blocked")
 
 if __name__=="__main__":
