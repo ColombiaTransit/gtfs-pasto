@@ -1,0 +1,48 @@
+name: Audit Pasto route baseline
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/audit-route-baseline.yml'
+      - 'scripts/audit_route_baseline.py'
+      - 'tests/test_audit_route_baseline.py'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install hermes-dec==0.1.2 numpy==2.2.6
+      - run: python -m unittest discover -s tests -v
+      - name: Recover historical geometry and current transport records
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ruti-old" "$RUNNER_TEMP/ruti-current" "$RUNNER_TEMP/pasto-old" "$RUNNER_TEMP/pasto-current"
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/ruti-old/source.apk" 'https://github.com/ColombiaTransit/gtfs-pasto/releases/download/source-ruti-12.0/Ruti%2BSETP_12.0_APKPure.apk'
+          echo "56822c26f89a0b8397f7b8e35d19699384ea0c770bb31c018527e7946018be23  $RUNNER_TEMP/ruti-old/source.apk" | sha256sum -c -
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/ruti-current/source.xapk" 'https://github.com/ColombiaTransit/gtfs-pasto/releases/download/source-ruti-2.0.0/Ruti%2BSETP_2.0.0.xapk'
+          echo "1a5880770f24f193acf7c6bf58f8412a8bd8c9a45ffd0d374a28efdfb545d797  $RUNNER_TEMP/ruti-current/source.xapk" | sha256sum -c -
+          python scripts/extract_bundle.py "$RUNNER_TEMP/ruti-old/source.apk" "$RUNNER_TEMP/ruti-old" 90
+          python scripts/extract_bundle.py "$RUNNER_TEMP/ruti-current/source.xapk" "$RUNNER_TEMP/ruti-current"
+          (cd "$RUNNER_TEMP/ruti-old" && hbc-decompiler index.android.bundle ruti.js) > "$RUNNER_TEMP/decompile.log" 2>&1
+          test -s "$RUNNER_TEMP/ruti-old/ruti.js"
+          python scripts/inventory_historical.py "$RUNNER_TEMP/ruti-old/index.android.bundle" "$RUNNER_TEMP/ruti-old/ruti.js" "$RUNNER_TEMP/pasto-old" > "$RUNNER_TEMP/old.log"
+          python scripts/extract_records.py "$RUNNER_TEMP/ruti-current/index.android.bundle" "$RUNNER_TEMP/pasto-current" > "$RUNNER_TEMP/current.log"
+      - name: Compare original geometries
+        run: python scripts/match_historical_shapes.py "$RUNNER_TEMP/pasto-old" "$RUNNER_TEMP/pasto-current" "$RUNNER_TEMP/pasto-old" > "$RUNNER_TEMP/shape-match.log"
+      - name: Review route inventory and aggregate coverage
+        run: python scripts/audit_route_baseline.py --current "$RUNNER_TEMP/pasto-current" --historical "$RUNNER_TEMP/pasto-old" --official research/official-routes-2021.csv --out artifacts/baseline
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pasto-route-baseline
+          path: artifacts/baseline/
+          retention-days: 7
+          if-no-files-found: error
