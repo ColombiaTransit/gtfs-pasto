@@ -38,6 +38,35 @@ def calendar_rows(first,last,used,holidays):
         if "sunday" in used:exceptions.append({"service_id":"sunday","date":day.strftime("%Y%m%d"),"exception_type":1})
     return cal,exceptions
 
+def export_stop_distances(values):
+    """Preserve measured chainage; omit unresolvable duplicate distances.
+
+    A pair of source stops can project onto the same location on a shape.
+    GTFS requires the populated distances to increase. Do not invent a
+    distance or move a stop. Leave only the redundant value empty, and keep
+    the terminal chainage if the repeated group reaches the final stop.
+    """
+    raw=np.asarray(values,dtype=float)
+    if len(raw)<2 or not np.isfinite(raw).all() or np.any(raw<0) or np.any(np.diff(raw)<-1e-6):
+        raise ValueError("Invalid stop chainage")
+    rounded=[round(float(v),3) for v in raw]
+    result=rounded.copy();omitted=[]
+    i=0
+    while i<len(rounded):
+        j=i+1
+        while j<len(rounded) and rounded[j]==rounded[i]:j+=1
+        if j-i>1:
+            keep=j-1 if j==len(rounded) else i
+            for k in range(i,j):
+                if k!=keep:
+                    result[k]=""
+                    omitted.append(k+1)
+        i=j
+    populated=[v for v in result if v!=""]
+    if any(b<=a for a,b in zip(populated,populated[1:])):
+        raise ValueError("Non-increasing populated chainage")
+    return result,omitted
+
 def add_csv(z,name,fields,rows):
     s=io.StringIO(newline="")
     writer=csv.DictWriter(s,fieldnames=fields,lineterminator="\n")
@@ -69,7 +98,7 @@ def main():
             raise ValueError("Conflicting stop coordinates")
         stop_rows.setdefault(sid,point)
     trips=[];times=[];freq=[];used_patterns=set();used_services=set();used_routes=set();used_stops=set()
-    counts=Counter();seen=set()
+    counts=Counter();seen=set();distance_omissions={}
     def add_trip(pid,day,start,end=None,headway=None,kind="scenario_frequency"):
         row=patterns[pid];code=row["route_code"]
         key=(pid,day,start,end,headway)
@@ -83,10 +112,12 @@ def main():
         if len(offsets)!=len(row["stop_ids"]) or len(offsets)!=len(row["stop_chainage_m"]):
             raise ValueError("Invalid staged pattern")
         base=0 if end is not None else start
-        for seq,(sid,dt,dist) in enumerate(zip(row["stop_ids"],offsets,row["stop_chainage_m"]),1):
+        exported,omitted=export_stop_distances(row["stop_chainage_m"])
+        if omitted:distance_omissions[pid]=omitted
+        for seq,(sid,dt,dist) in enumerate(zip(row["stop_ids"],offsets,exported),1):
             t=gtfs_time(base+dt)
             times.append({"trip_id":tid,"arrival_time":t,"departure_time":t,"stop_id":sid,
-                          "stop_sequence":seq,"shape_dist_traveled":round(dist,3),"timepoint":0})
+                          "stop_sequence":seq,"shape_dist_traveled":dist,"timepoint":0})
             used_stops.add(sid)
         if end is not None:
             freq.append({"trip_id":tid,"start_time":gtfs_time(start),"end_time":gtfs_time(end),
@@ -134,14 +165,15 @@ def main():
         add_csv(z,"frequencies",["trip_id","start_time","end_time","headway_secs","exact_times"],freq)
         add_csv(z,"calendar",["service_id","monday","tuesday","wednesday","thursday","friday","saturday","sunday","start_date","end_date"],cal)
         if exceptions:add_csv(z,"calendar_dates",["service_id","date","exception_type"],exceptions)
-        add_csv(z,"feed_info",["feed_publisher_name","feed_publisher_url","feed_lang","feed_start_date","feed_end_date","feed_version"],
+        add_csv(z,"feed_info",["feed_publisher_name","feed_publisher_url","feed_lang","feed_start_date","feed_end_date","feed_version","feed_contact_url"],
                 [{"feed_publisher_name":"ColombiaTransit research","feed_publisher_url":"https://github.com/ColombiaTransit/gtfs-pasto","feed_lang":"es",
-                  "feed_start_date":a.start.strftime("%Y%m%d"),"feed_end_date":last.strftime("%Y%m%d"),"feed_version":"research-scenario"}])
+                  "feed_start_date":a.start.strftime("%Y%m%d"),"feed_end_date":last.strftime("%Y%m%d"),"feed_version":"research-scenario","feed_contact_url":"https://github.com/ColombiaTransit/gtfs-pasto"}])
     report={"status":"research_only","route_count":len(routes),"pattern_count":len(used_patterns),
             "stop_count":len(used_stops),"trip_count":len(trips),"stop_time_count":len(times),
             "frequency_rows":len(freq),"trip_types":dict(counts),"calendar_exception_count":len(exceptions),
+            "stop_distance_omissions_by_pattern":distance_omissions,
             "unused_pattern_ids":sorted(set(patterns)-used_patterns),"skipped_departure_patterns":skipped,
-            "limitations":"Estimated headways and running times, provisional operator matches, holiday=Sunday policy. No data-reuse or passenger-service approval. No ZIP or raw validator samples uploaded."}
+            "limitations":"Estimated headways and running times, provisional operator matches, holiday=Sunday policy. Source reuse confirmed by maintainer; passenger service remains unverified. Redundant projected stop distances omitted, not fabricated. Editor preview only after canonical validation."}
     (a.out/"gtfs-research-summary.json").write_text(json.dumps(report,indent=2))
     print("PASTO_GTFS_RESEARCH",json.dumps(report),flush=True)
 
