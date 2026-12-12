@@ -11,6 +11,8 @@ on:
       - 'scripts/match_historical_shapes.py'
       - 'scripts/review_shape_ambiguity.py'
       - 'tests/test_review_shape_ambiguity.py'
+      - 'scripts/review_targeted_geometry.py'
+      - 'tests/test_review_targeted_geometry.py'
 permissions:
   contents: read
 jobs:
@@ -49,6 +51,8 @@ jobs:
         run: python scripts/correct_route_endpoints.py --historical "$RUNNER_TEMP/pasto-old" --current "$RUNNER_TEMP/pasto-current" --out artifacts/baseline --temporary "$RUNNER_TEMP/pasto-endpoints"
       - name: Review four ambiguous historical paths
         run: python scripts/review_shape_ambiguity.py --historical "$RUNNER_TEMP/pasto-old" --current "$RUNNER_TEMP/pasto-current" --out artifacts/baseline --temporary "$RUNNER_TEMP/pasto-ambiguity"
+      - name: Review excess loops and remaining route-specific offsets
+        run: python scripts/review_targeted_geometry.py --historical "$RUNNER_TEMP/pasto-old" --current "$RUNNER_TEMP/pasto-current" --out artifacts/baseline --temporary "$RUNNER_TEMP/pasto-targeted"
       - uses: actions/upload-artifact@v4
         with:
           name: pasto-route-baseline
