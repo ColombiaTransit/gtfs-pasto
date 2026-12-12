@@ -9,6 +9,8 @@ on:
       - 'scripts/audit_route_baseline.py'
       - 'scripts/extract_records.py'
       - 'tests/test_audit_service_windows.py'
+      - 'scripts/audit_partial_trips.py'
+      - 'tests/test_audit_partial_trips.py'
       - 'research/cootranur-*.csv'
       - 'research/official-routes-2021.csv'
 permissions:
@@ -37,6 +39,8 @@ jobs:
           python scripts/extract_records.py "$RUNNER_TEMP/ruti-current/index.android.bundle" "$RUNNER_TEMP/pasto-current" > "$RUNNER_TEMP/current.log"
       - name: Compare all pattern windows with operator data
         run: python scripts/audit_service_windows.py --current "$RUNNER_TEMP/pasto-current" --official research/official-routes-2021.csv --operator-windows research/cootranur-windows-2026-12-12.csv --operator-mv research/cootranur-media-vuelta-2026-12-12.csv --out artifacts/windows --temporary "$RUNNER_TEMP/pasto-windows"
+      - name: Match partial paths and resolve schedule exceptions
+        run: python scripts/audit_partial_trips.py --current "$RUNNER_TEMP/pasto-current" --official research/official-routes-2021.csv --operator-mv research/cootranur-media-vuelta-2026-12-12.csv --out artifacts/windows --temporary "$RUNNER_TEMP/pasto-partial"
       - uses: actions/upload-artifact@v4
         with:
           name: pasto-service-window-audit
