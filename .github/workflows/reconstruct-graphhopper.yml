@@ -18,6 +18,10 @@ on:
       - 'scripts/repair_c12b_terminal.py'
       - 'tests/test_repair_c12b_terminal.py'
       - 'scripts/stage_runtime_frequency.py'
+      - 'scripts/refine_terminal_projection.py'
+      - 'tests/test_refine_terminal_projection.py'
+      - 'scripts/audit_operator_direction.py'
+      - 'tests/test_audit_operator_direction.py'
       - 'scripts/build_research_gtfs.py'
       - 'scripts/allocate_service_scenario.py'
       - 'tests/test_allocate_service_scenario.py'
@@ -101,6 +105,8 @@ jobs:
           python scripts/assemble_mv_geometry.py --current "$RUNNER_TEMP/pasto-current" --official research/official-routes-2021.csv --assembled "$RUNNER_TEMP/pasto-assembled" --out artifacts/roads --temporary "$RUNNER_TEMP/pasto-mv"
       - name: Stage estimated stop times and explicit frequency scenario
         run: python scripts/stage_runtime_frequency.py --current "$RUNNER_TEMP/pasto-current" --official research/official-routes-2021.csv --assembled "$RUNNER_TEMP/pasto-assembled" --partial "$RUNNER_TEMP/pasto-mv" --out artifacts/roads --temporary "$RUNNER_TEMP/pasto-service"
+      - name: Compare operator direction anchors with source patterns
+        run: python scripts/audit_operator_direction.py --current "$RUNNER_TEMP/pasto-current" --official research/official-routes-2021.csv --operator-mv research/cootranur-media-vuelta-2026-12-12.csv --anchors research/cootranur-direction-anchors.csv --out artifacts/roads
       - name: Recover operator departure candidate mapping
         run: python scripts/audit_partial_trips.py --current "$RUNNER_TEMP/pasto-current" --official research/official-routes-2021.csv --operator-mv research/cootranur-media-vuelta-2026-12-12.csv --out "$RUNNER_TEMP/pasto-partial-audit" --temporary "$RUNNER_TEMP/pasto-partial-audit-temp"
       - name: Build temporary research GTFS
