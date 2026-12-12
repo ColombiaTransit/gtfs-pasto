@@ -30,6 +30,19 @@ LOCAL={
     "1000000388":("C1",88,[(1,5)]),
     "1000000366":("C15",86,[(40,45)]),
 }
+# Pinned observations from successful run 48980958924. Move only the
+# identified seam by one stop; the affected next request has nine points.
+SEAM_FIXES={
+    "1000000308":(8,19908.92),
+    "1000000332":(71,27228.82),
+    "1000000335":(15,20914.94),
+    "1000000369":(36,19139.38),
+}
+DETOUR_PROBES={
+    "1000000312":(25,26,1043.8),
+    "1000000317":(29,30,1043.8),
+    "1000000397":(60,61,1456.0),
+}
 MAX_POINTS=8
 MAX_SNAP=50.0
 MAX_SEAM=2.0
@@ -57,10 +70,17 @@ def coords(value):
         raise RoutingError("coordinates_outside_region")
     return a
 
-def chunk_ranges(n,limit=MAX_POINTS):
+def chunk_ranges(n,limit=MAX_POINTS,seam_avoid=()):
     if n<2 or limit<2:
         raise ValueError("Invalid point count")
-    return [(i,min(i+limit,n)) for i in range(0,n-1,limit-1)]
+    boundaries=list(range(1,n,limit-1))+[n]
+    for seam in seam_avoid:
+        if seam not in boundaries[1:-1]:
+            raise ValueError("Expected internal seam missing")
+        boundaries[boundaries.index(seam)]-=1
+    if any(not 2<=b-a+1<=limit+1 for a,b in zip(boundaries,boundaries[1:])):
+        raise ValueError("Invalid shifted seam")
+    return [(a-1,b) for a,b in zip(boundaries,boundaries[1:])]
 
 def ordered_positions(line,points,tolerance=2.0):
     """Earliest feasible directed projection; first/last tied to route ends."""
@@ -147,9 +167,9 @@ def seam_angle(a,b):
     if n<1e-9:return 0.
     return math.degrees(math.acos(float(np.clip(np.dot(v,w)/n,-1,1))))
 
-def route(session,url,points):
+def route(session,url,points,seam_avoid=()):
     reports=[];joined=None;previous=None;review=[]
-    for start,end in chunk_ranges(len(points)):
+    for start,end in chunk_ranges(len(points),seam_avoid=seam_avoid):
         try:
             line,report=request_chunk(session,url,points[start:end])
         except RoutingError as exc:
@@ -180,6 +200,28 @@ def route(session,url,points):
                    "drive_seconds":round(sum(r["drive_seconds"] for r in reports),2),
                    "max_snap_m":max(r["max_snap_m"] for r in reports)}
 
+def probe_detour(session,url,points,previous_m):
+    result={"direct_m":round(distance(*points),2),"previous_context_m":previous_m}
+    for direction,ordered in (("forward",points),("reverse",points[::-1])):
+        try:
+            _,report=request_chunk(session,url,ordered)
+            result[direction]={k:v for k,v in report.items() if k!="detours"}
+        except RoutingError as exc:
+            result[direction]={"reason":str(exc)}
+    forward=result["forward"].get("length_m")
+    reverse=result["reverse"].get("length_m")
+    if forward is None:
+        result["status"]="probe_blocked"
+    elif abs(forward-previous_m)<=max(50,previous_m*.1):
+        result["status"]="standalone_route_reproduces_detour"
+    elif forward<previous_m*.6:
+        result["status"]="context_or_routing_constraint_review"
+    else:
+        result["status"]="detour_unresolved"
+    if forward is not None and reverse is not None:
+        result["directional_length_ratio"]=round(forward/max(reverse,1),2)
+    return result
+
 def main():
     parser=argparse.ArgumentParser()
     for arg in ("current","out","temporary"):
@@ -200,7 +242,7 @@ def main():
     rows=defaultdict(list)
     for entry in json.loads((a.current/"rutas.json").read_text()):
         r=entry["record"];rows[str(r["JRNYPATTRN_ID"])].append(r)
-    results,features=[],[]
+    results,features,probes=[],[],[]
     for pid,spec in {**FULL,**LOCAL}.items():
         name,n,*window=spec
         records=sorted(rows[pid],key=lambda r:int(r["VEH_VIA_SEQ"]))
@@ -208,7 +250,16 @@ def main():
             raise ValueError("Pinned route inventory changed: "+pid)
         points=coords([[float(r["X_COORD"]),float(r["Y_COORD"])] for r in records])
         for lo,hi in window[0] if window else [(1,n)]:
-            line,r=route(session,url,points[lo-1:hi])
+            fix=SEAM_FIXES.get(pid) if not window else None
+            line,r=route(session,url,points[lo-1:hi],seam_avoid=(fix[0],) if fix else ())
+            if fix:
+                r["shifted_seam"]={"previous_ordinal":fix[0],"new_ordinal":fix[0]-1,"previous_length_m":fix[1]}
+                if line is not None:
+                    delta=r["length_m"]-fix[1]
+                    r["shifted_seam"]["length_change_m"]=round(delta,2)
+                    if abs(delta)>max(500,fix[1]*.1):
+                        r["status"]="road_candidate_review"
+                        r["review_reasons"]=sorted(set(r["review_reasons"]+["large_length_change_after_seam_shift"]))
             result={"pattern_id":pid,"route":name,"scope":"local" if window else "full",
                     "stop_range":[lo,hi],**r}
             results.append(result)
@@ -221,10 +272,20 @@ def main():
                 break
         if results[-1].get("reason") in ("HTTP_401","HTTP_403","HTTP_429","router_connection_failure"):
             break
+    if len(results)==13:
+        for pid,(lo,hi,previous_m) in DETOUR_PROBES.items():
+            ordered=sorted(rows[pid],key=lambda r:int(r["VEH_VIA_SEQ"]))
+            pair=ordered[lo-1:hi]
+            points=coords([[float(r["X_COORD"]),float(r["Y_COORD"])] for r in pair])
+            p={"pattern_id":pid,"route":pair[0]["ROUT_NM"],"stop_ordinals":[lo,hi],
+               "stop_ids":[str(r["DISP_STOPPOINT_ID"]) for r in pair],
+               **probe_detour(session,url,points,previous_m)}
+            probes.append(p)
+            print("PASTO_DETOUR",json.dumps(p,ensure_ascii=False),flush=True)
     a.out.mkdir(parents=True,exist_ok=True)
     a.temporary.mkdir(parents=True,exist_ok=True)
     (a.out/"graphhopper-report.json").write_text(json.dumps({"profile":"bus","expected_windows":13,
-        "attempted_windows":len(results),"results":results,
+        "attempted_windows":len(results),"results":results,"detour_probes":probes,
         "limitations":"Road routing through source stops only. No official corridor, current service, boarding or timetable approval. Driving times exclude dwell and traffic. No raw stop or path coordinates in artifact."},ensure_ascii=False,indent=2))
     (a.temporary/"graphhopper-candidates.geojson").write_text(json.dumps({"type":"FeatureCollection","features":features}))
     if len(results)!=13 or all(r["status"]=="blocked" for r in results):
