@@ -3,7 +3,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from build_research_gtfs import frequency_rows,gtfs_time,calendar_rows,timing_period,export_stop_distances
+from build_research_gtfs import frequency_rows,gtfs_time,calendar_rows,timing_period,export_stop_distances,allocate_group
 
 class GTFSResearchTests(unittest.TestCase):
     def test_frequency_stagger(self):
@@ -11,6 +11,13 @@ class GTFSResearchTests(unittest.TestCase):
         self.assertEqual(list(frequency_rows(block)),[("a",21600,24000,1200),("b",22200,24000,1200)])
         block["end_s"]=22000
         self.assertEqual(list(frequency_rows(block)),[("a",21600,22000,1200)])
+    def test_short_window_coverage(self):
+        blocks=[{"active_pattern_ids":["a"],"start_s":0,"end_s":900,"group_headway_s":600},
+                {"active_pattern_ids":["a","z"],"start_s":900,"end_s":1500,"group_headway_s":600},
+                {"active_pattern_ids":["a"],"start_s":1500,"end_s":2400,"group_headway_s":600}]
+        rows=list(allocate_group(blocks))
+        self.assertIn(("z",900,1500,1200),rows)
+        self.assertEqual(sum(len(range(s,e,h)) for _,s,e,h in rows),5)
     def test_times(self):
         self.assertEqual(gtfs_time(90061),"25:01:01")
         self.assertEqual(timing_period("weekday",21600),"peak")
