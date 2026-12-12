@@ -7,6 +7,7 @@ import numpy as np
 from audit_route_baseline import records
 from audit_service_windows import read_csv
 from correct_route_endpoints import cumulative
+from allocate_service_scenario import integrated_groups,OPERATOR_SCENARIO,DEFAULT
 
 DAYS={"weekday":(1,1,1,1,1,0,0),"saturday":(0,0,0,0,0,1,0),"sunday":(0,0,0,0,0,0,1)}
 
@@ -144,13 +145,18 @@ def main():
             freq.append({"trip_id":tid,"start_time":gtfs_time(start),"end_time":gtfs_time(end),
                          "headway_secs":headway,"exact_times":0})
         used_patterns.add(pid);used_services.add(day);used_routes.add(code);counts[kind]+=1
-    expected_frequency_pairs={(pid,g["day_type"]) for g in plan["frequency_scenario"] for block in g["blocks"] for pid in block["active_pattern_ids"]}
-    served_frequency_pairs=set()
-    for g in plan["frequency_scenario"]:
-        for pid,start,end,h in allocate_group(g["blocks"]):
-            add_trip(pid,g["day_type"],start,end,h)
-            served_frequency_pairs.add((pid,g["day_type"]))
     partial=json.loads((a.partial_audit/"partial-trip-audit.json").read_text())
+    # Explicitly listed operator departures supersede estimates for the
+    # matched MV pattern/day only. Other day windows remain eligible.
+    mapped={(r["candidate_pattern_ids"][0],"weekday") for r in partial["operator_departures"]
+            if r["status"]=="unique_candidate" and r["candidate_pattern_ids"][0] in patterns}
+    groups,links=integrated_groups(patterns,stop_rows,official,mapped)
+    expected_frequency_pairs={(pid,g["day_type"]) for g in groups for block in g["blocks"] for pid in block["active_pattern_ids"]}
+    served_frequency_pairs=set()
+    for g in groups:
+        for pid,start,end,h in allocate_group(g["blocks"]):
+            add_trip(pid,g["day_type"],start,end,h,kind="mv_frequency_scenario" if patterns[pid]["marked"] else "scenario_frequency")
+            served_frequency_pairs.add((pid,g["day_type"]))
     skipped=[]
     for r in partial["operator_departures"]:
         if r["status"]!="unique_candidate":continue
@@ -196,8 +202,14 @@ def main():
             "frequency_rows":len(freq),"trip_types":dict(counts),"calendar_exception_count":len(exceptions),
             "stop_distance_omissions_by_pattern":distance_omissions,
             "frequency_pattern_day_pairs_unserved":[list(x) for x in sorted(expected_frequency_pairs-served_frequency_pairs)],
-            "unused_pattern_ids":sorted(set(patterns)-used_patterns),"skipped_departure_patterns":skipped,
-            "limitations":"Estimated headways and running times, provisional operator matches, holiday=Sunday policy. Source reuse confirmed by maintainer; passenger service remains unverified. Redundant projected stop distances omitted, not fabricated. Editor preview only after canonical validation."}
+            "unused_pattern_ids":sorted(set(patterns)-used_patterns),
+            "mv_patterns_in_feed":sum(patterns[pid]["marked"] for pid in used_patterns),
+            "corridor_groups":len({g["group_id"] for g in groups}),
+            "operator_frequency_scenario_minutes":{"default":DEFAULT,**OPERATOR_SCENARIO},
+            "operator_mv_pattern_day_override":[list(x) for x in sorted(mapped)],
+            "unmatched_operator_departures":sum(r["status"]!="unique_candidate" for r in partial["operator_departures"]),
+            "mv_group_links":links,"skipped_departure_patterns":skipped,
+            "limitations":"Estimated headways, including MV windows and hypothesized shared corridor dispatch budgets; historical operator sensitivity settings, estimated running times, provisional operator matches, holiday=Sunday policy. Source reuse confirmed by maintainer; passenger service remains unverified. Redundant projected stop distances omitted, not fabricated. Editor preview only after canonical validation."}
     (a.out/"gtfs-research-summary.json").write_text(json.dumps(report,indent=2))
     print("PASTO_GTFS_RESEARCH",json.dumps(report),flush=True)
 
