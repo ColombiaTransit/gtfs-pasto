@@ -11,7 +11,7 @@ from collections import defaultdict, Counter
 from pathlib import Path
 import numpy as np
 from correct_route_endpoints import SCALE, cumulative, interpolate, clip, validate_projection
-from reconstruct_graphhopper import FULL, LOCAL, distance, seam_angle, detours
+from reconstruct_graphhopper import FULL, FULL_FALLBACK, LOCAL, distance, seam_angle, detours
 
 MAX_JOIN=2.0
 MAX_OFFSET=50.02
@@ -131,6 +131,28 @@ def splice(base,positions,windows):
     line,seams=join(parts)
     return line,details,seams
 
+def corridor_metrics(reference, candidate, step=25.0):
+    """Sample each path against the other, without assuming matching chainage."""
+    def offsets(source,target):
+        cum=cumulative(source)
+        samples=np.array([interpolate(source,cum,p) for p in np.linspace(0,cum[-1],max(2,int(np.ceil(cum[-1]/step))+1))])
+        a=target[:-1]*SCALE
+        v=np.diff(target,axis=0)*SCALE
+        den=np.maximum(np.sum(v*v,axis=1),1e-12)
+        values=[]
+        for start in range(0,len(samples),128):
+            rel=samples[start:start+128,None,:]*SCALE-a[None,:,:]
+            t=np.clip(np.sum(rel*v[None,:,:],axis=2)/den[None,:],0,1)
+            values.extend(np.sqrt(np.min(np.sum((rel-t[:,:,None]*v[None,:,:])**2,axis=2),axis=1)))
+        d=np.asarray(values)
+        return {"max_m":round(float(d.max()),2),"p95_m":round(float(np.percentile(d,95)),2),
+                "share_within_50m":round(float(np.mean(d<=50)),4)}
+    return {"reference_to_candidate":offsets(reference,candidate),
+            "candidate_to_reference":offsets(candidate,reference),
+            "reference_length_m":round(float(cumulative(reference)[-1]),2),
+            "candidate_length_m":round(float(cumulative(candidate)[-1]),2),
+            "sample_step_m":step}
+
 def features(path):
     return json.loads(path.read_text())["features"]
 
@@ -179,7 +201,21 @@ def main():
                     windows.append((lo,hi,road[key]))
                     review.extend(reports[key].get("review_reasons",[]))
                 best=m["best"]
-                line,r["patches"],r["seams"]=splice(historical[pid],best["stop_positions_m"],windows)
+                try:
+                    line,r["patches"],r["seams"]=splice(historical[pid],best["stop_positions_m"],windows)
+                except ValueError as exc:
+                    if pid not in FULL_FALLBACK:raise
+                    key=(pid,(1,len(records)))
+                    if key not in road:raise ValueError("missing_whole_pattern_fallback")
+                    r["source"]="graphhopper_bus_after_failed_local_seam"
+                    r["local_splice_failure"]=str(exc)
+                    line=road[key]
+                    review=list(reports[key].get("review_reasons",[]))
+                    review.append("independent_corridor_requires_review")
+                    ref=clip(historical[pid],best["stop_positions_m"][0],best["stop_positions_m"][-1])
+                    r["historical_corridor_comparison"]=corridor_metrics(ref,line)
+                    r["drive_seconds"]=reports[key].get("drive_seconds")
+                    r["detour_probes"]=[p for p in road_report.get("detour_probes",[]) if p["pattern_id"]==pid]
             else:
                 r["source"]="historical"
                 if not (m["status"]=="candidate_pass" or pid in approved_loops or pid in trimmed_ids):

@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from reconstruct_graphhopper import (FULL,LOCAL,RoutingError,chunk_ranges,
+from reconstruct_graphhopper import (FULL,LOCAL,FULL_FALLBACK,EXPECTED_WINDOWS,RoutingError,chunk_ranges,
     distance,ordered_positions,detours,parse_path,endpoint)
 from correct_route_endpoints import SCALE
 
@@ -12,6 +12,8 @@ class GraphHopperTests(unittest.TestCase):
         return np.array([-77.28,1.21])+np.array(points)/SCALE
     def test_scope_and_chunks(self):
         self.assertEqual(len(FULL),8)
+        self.assertEqual(set(FULL_FALLBACK),{"1000000385","1000000397"})
+        self.assertEqual(EXPECTED_WINDOWS,15)
         self.assertEqual(sum(len(s[2]) for s in LOCAL.values()),5)
         self.assertEqual(chunk_ranges(16),[(0,8),(7,15),(14,16)])
     def test_shifted_seam_keeps_all_stops(self):
