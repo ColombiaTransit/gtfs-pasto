@@ -118,6 +118,8 @@ for pid, rows in sorted(patterns.items()):
         coordinates=geo(best["segments"])
         features.append({"type":"Feature","properties":{"pattern_id":pid,"status":status,"route":rows[0]["ROUT_NM"],"segments":best["segments"]},"geometry":{"type":"LineString","coordinates":coordinates[:,::-1].tolist()}})
     result={"pattern_id":pid,"route":rows[0]["ROUT_NM"],"name":rows[0]["JRNYPATTRN_NM"],"mv_filter":mv,"stops":len(rows),"status":status,"best":best,"alternatives":candidates[1:4]}
+    if pid in {"1000000347","1000000368","1000000372","1000000393"} and best:
+        result["competitive_candidates"]=[c for c in candidates if c["objective"]-best["objective"]<3]
     results.append(result)
     print("SHAPE_MATCH",json.dumps({**{k:v for k,v in result.items() if k not in ("best","alternatives")},"best":{k:v for k,v in (best or {}).items() if k not in ("stop_distances_m","stop_positions_m")}},ensure_ascii=False))
 def canon(rows):
