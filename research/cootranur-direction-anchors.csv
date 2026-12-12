@@ -1,0 +1,8 @@
+route_code,direction,anchors,source_url
+E01,udenar_to_dolores,Udenar Facultad De Veterinaria;Villa María;San Agustín;Parque Bolívar;Iglesia Dolores;Dolores,https://www.cootranur.com/rutas-y-horarios
+E01,dolores_to_udenar,Dolores;Iglesia Dolores;Hospital Departamental;María Goretti Calle 14;Clínica Bellatriz;Udenar Facultad De Veterinaria,https://www.cootranur.com/rutas-y-horarios
+E05,briceno_to_san_damian,Briceño;Colegio Seminario;Udenar Torobajo;Universidad Mariana;San Juan Bosco;Catambuco,https://www.cootranur.com/rutas-y-horarios
+C01,obonuco_to_chapalito,Atención Integral Obonuco;Corpoica;Tamasagra 1;Plaza Del Carnaval;Altos De Chapalito,https://www.cootranur.com/rutas-y-horarios
+C07,anganoy_to_chapalito,Iglesia San Juan De Anganoy;Cam Anganoy;San Vicente;San Juan Bosco;Altos De Chapalito,https://www.cootranur.com/rutas-y-horarios
+C13,santa_monica_to_santa_rita,Santa Mónica;Hospital Departamental;Carrera 22 Av Santander;Calle 16 Carrera 33;Villa María;Santa Rita,https://www.cootranur.com/rutas-y-horarios
+C15,obonuco_to_villa_nueva,Atención Integral Obonuco;Patinódromo;Teatro Imperial;Hospital Civil;Villa Nueva,https://www.cootranur.com/rutas-y-horarios
