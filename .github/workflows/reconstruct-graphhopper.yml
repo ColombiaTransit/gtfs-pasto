@@ -14,6 +14,10 @@ on:
       - 'scripts/match_historical_shapes.py'
       - 'scripts/review_targeted_geometry.py'
       - 'scripts/inventory_historical.py'
+      - 'scripts/assemble_mv_geometry.py'
+      - 'tests/test_assemble_mv_geometry.py'
+      - 'scripts/audit_partial_trips.py'
+      - 'research/official-routes-2021.csv'
 permissions:
   contents: read
 jobs:
@@ -63,6 +67,15 @@ jobs:
           python scripts/review_targeted_geometry.py --historical "$RUNNER_TEMP/pasto-old" --current "$RUNNER_TEMP/pasto-current" --out "$RUNNER_TEMP/baseline-report" --temporary "$RUNNER_TEMP/pasto-targeted"
       - name: Assemble and verify complete pattern candidates
         run: python scripts/assemble_geometry_candidates.py --historical "$RUNNER_TEMP/pasto-old" --current "$RUNNER_TEMP/pasto-current" --roads "$RUNNER_TEMP/pasto-roads" --road-report artifacts/roads --baseline-report "$RUNNER_TEMP/baseline-report" --out artifacts/roads --temporary "$RUNNER_TEMP/pasto-assembled"
+      - name: Assemble and verify 41 partial-pattern candidates
+        env:
+          GRAPHHOPPER_URL: ${{ vars.GRAPHHOPPER_URL }}
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        shell: bash
+        run: |
+          if [ -n "$GRAPHHOPPER_URL" ]; then echo "::add-mask::$GRAPHHOPPER_URL"; fi
+          python scripts/assemble_mv_geometry.py --current "$RUNNER_TEMP/pasto-current" --official research/official-routes-2021.csv --assembled "$RUNNER_TEMP/pasto-assembled" --out artifacts/roads --temporary "$RUNNER_TEMP/pasto-mv"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
