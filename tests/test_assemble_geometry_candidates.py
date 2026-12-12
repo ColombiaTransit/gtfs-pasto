@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from assemble_geometry_candidates import project_ordered,splice,join,seam_position
+from assemble_geometry_candidates import project_ordered,splice,join,seam_position,corridor_metrics
 from correct_route_endpoints import SCALE,cumulative
 
 class AssemblyTests(unittest.TestCase):
@@ -30,6 +30,15 @@ class AssemblyTests(unittest.TestCase):
             seam_position(base,self.line([[100,5]])[0],100,0,200)
         with self.assertRaises(ValueError):
             join([base,self.line([[200,0],[100,0]])])
+    def test_corridor_comparison(self):
+        base=self.line([[0,0],[100,0],[200,0]])
+        same=corridor_metrics(base,base)
+        self.assertEqual(same["reference_to_candidate"]["max_m"],0)
+        self.assertEqual(same["candidate_to_reference"]["share_within_50m"],1)
+        shifted=base+np.array([0,75])/SCALE
+        result=corridor_metrics(base,shifted)
+        self.assertAlmostEqual(result["reference_to_candidate"]["max_m"],75,places=1)
+        self.assertEqual(result["candidate_to_reference"]["share_within_50m"],0)
     def test_bad_order(self):
         base=self.line([[0,0],[100,0],[200,0],[300,0]])
         with self.assertRaises(ValueError):
