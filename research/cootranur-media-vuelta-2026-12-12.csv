@@ -1,0 +1,7 @@
+route_code,day_type,terminal_label,departures,source_url
+E01,weekday,Udenar,06:05;06:15;06:25,https://www.cootranur.com/rutas-y-horarios
+E05,weekday,Udenar - Briceno,06:00;06:10;06:20,https://www.cootranur.com/rutas-y-horarios
+C01,weekday,Obonuco Montes Mosquera,05:55;06:09;06:23;06:37,https://www.cootranur.com/rutas-y-horarios
+C07,weekday,San Juan de Anganoy,06:00;06:11;06:22;06:33,https://www.cootranur.com/rutas-y-horarios
+C13,weekday,Cra 32 - Santa Rita,06:00;06:10,https://www.cootranur.com/rutas-y-horarios
+C15,weekday,Obonuco,06:00;06:07;06:14;06:21,https://www.cootranur.com/rutas-y-horarios
