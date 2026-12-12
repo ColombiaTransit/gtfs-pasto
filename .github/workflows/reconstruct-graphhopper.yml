@@ -15,6 +15,8 @@ on:
       - 'scripts/review_targeted_geometry.py'
       - 'scripts/inventory_historical.py'
       - 'scripts/assemble_mv_geometry.py'
+      - 'scripts/stage_runtime_frequency.py'
+      - 'tests/test_stage_runtime_frequency.py'
       - 'tests/test_assemble_mv_geometry.py'
       - 'scripts/audit_partial_trips.py'
       - 'research/official-routes-2021.csv'
@@ -76,6 +78,8 @@ jobs:
         run: |
           if [ -n "$GRAPHHOPPER_URL" ]; then echo "::add-mask::$GRAPHHOPPER_URL"; fi
           python scripts/assemble_mv_geometry.py --current "$RUNNER_TEMP/pasto-current" --official research/official-routes-2021.csv --assembled "$RUNNER_TEMP/pasto-assembled" --out artifacts/roads --temporary "$RUNNER_TEMP/pasto-mv"
+      - name: Stage estimated stop times and explicit frequency scenario
+        run: python scripts/stage_runtime_frequency.py --current "$RUNNER_TEMP/pasto-current" --official research/official-routes-2021.csv --assembled "$RUNNER_TEMP/pasto-assembled" --partial "$RUNNER_TEMP/pasto-mv" --out artifacts/roads --temporary "$RUNNER_TEMP/pasto-service"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
