@@ -12,10 +12,10 @@ Research and GTFS Static generation for the SETP bus network in Pasto, Colombia.
 
 ## Workflows
 
-**Audit Pasto service windows** compares source day windows, operator departures and partial paths. **Reconstruct Pasto road candidates** assembles geometry using historical data and the configured private GraphHopper bus profile, stages estimated timings, generates a temporary research GTFS and runs the pinned canonical validator. It uploads aggregate QA reports only, not raw source geometry, decompiled application code or the test GTFS.
+**Audit Pasto service windows** compares source day windows, operator departures and partial paths. **Reconstruct Pasto road candidates** assembles geometry using historical data and the configured private GraphHopper bus profile, stages estimated timings, generates a temporary research GTFS and runs the pinned canonical validator. It uploads aggregate QA reports. Following the maintainer's reuse confirmation on 12 December 2026, a successful canonical validation also makes a downloadable editor preview available as an Actions artifact, with source attribution, assumptions, fleet diagnostics and a checksum. No original APK or decompiled code is included.
 
 Source Ruti SETP Android app (`com.ruti`), version 2.0.0, Hermes bytecode v96, and historical geometry from version 12.0. Pinned source digests are checked. Do not execute the APK. Online realtime endpoints returned empty results and are out of scope. Road network data © OpenStreetMap contributors (https://www.openstreetmap.org/copyright).
 
 ## Release gate
 
-No traveler GTFS has been published. A technical validator pass does not resolve source reuse rights, present-day route and boarding confirmation, MV service assignment, missing or conflicting windows, or the absence of verified all-day headways. Review these separately before release.
+No traveler GTFS has been published. The maintainer confirmed source-data reuse on 12 December 2026. Preserve source attribution and applicable licensing obligations. A technical validator pass does not resolve present-day route and boarding confirmation, MV service assignment, missing or conflicting windows, or the absence of verified all-day headways. See [editor preview notes](research/preview-notes.md). Review these separately before production release.

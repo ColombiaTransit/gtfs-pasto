@@ -17,6 +17,9 @@ on:
       - 'scripts/assemble_mv_geometry.py'
       - 'scripts/stage_runtime_frequency.py'
       - 'scripts/build_research_gtfs.py'
+      - 'scripts/audit_scenario_fleet.py'
+      - 'tests/test_audit_scenario_fleet.py'
+      - 'research/preview-notes.md'
       - 'tests/test_build_research_gtfs.py'
       - 'scripts/summarize_research_validator.py'
       - 'research/cootranur-*.csv'
@@ -88,6 +91,8 @@ jobs:
         run: python scripts/audit_partial_trips.py --current "$RUNNER_TEMP/pasto-current" --official research/official-routes-2021.csv --operator-mv research/cootranur-media-vuelta-2026-12-12.csv --out "$RUNNER_TEMP/pasto-partial-audit" --temporary "$RUNNER_TEMP/pasto-partial-audit-temp"
       - name: Build temporary research GTFS
         run: python scripts/build_research_gtfs.py --current "$RUNNER_TEMP/pasto-current" --official research/official-routes-2021.csv --assembled "$RUNNER_TEMP/pasto-assembled" --partial "$RUNNER_TEMP/pasto-mv" --plan "$RUNNER_TEMP/pasto-service" --partial-audit "$RUNNER_TEMP/pasto-partial-audit" --out artifacts/roads --temporary "$RUNNER_TEMP/pasto-gtfs"
+      - name: Audit estimated simultaneous vehicle demand
+        run: python scripts/audit_scenario_fleet.py --feed "$RUNNER_TEMP/pasto-gtfs/gtfs-research.zip" --official research/official-routes-2021.csv --out artifacts/roads/fleet-scenario.json
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -101,6 +106,21 @@ jobs:
           result=0
           java -jar "$RUNNER_TEMP/validator.jar" -i "$RUNNER_TEMP/pasto-gtfs/gtfs-research.zip" -o "$RUNNER_TEMP/pasto-validation" -c co > "$RUNNER_TEMP/validator.log" 2>&1 || result=$?
           python scripts/summarize_research_validator.py --report "$RUNNER_TEMP/pasto-validation/report.json" --out artifacts/roads/validator-summary.json --exit-code "$result"
+      - name: Package validated editor preview
+        if: success()
+        run: |
+          mkdir -p artifacts/editor-preview
+          cp "$RUNNER_TEMP/pasto-gtfs/gtfs-research.zip" artifacts/editor-preview/gtfs-pasto-editor-preview.zip
+          cp research/preview-notes.md artifacts/editor-preview/README.md
+          cp artifacts/roads/{gtfs-research-summary,validator-summary,fleet-scenario,assembled-geometry-report,mv-geometry-report}.json artifacts/editor-preview/
+          (cd artifacts/editor-preview && sha256sum gtfs-pasto-editor-preview.zip > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: pasto-validated-editor-preview
+          path: artifacts/editor-preview/
+          retention-days: 90
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
