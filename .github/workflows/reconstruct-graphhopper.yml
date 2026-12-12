@@ -113,6 +113,12 @@ jobs:
         run: python scripts/build_research_gtfs.py --current "$RUNNER_TEMP/pasto-current" --official research/official-routes-2021.csv --assembled "$RUNNER_TEMP/pasto-assembled" --partial "$RUNNER_TEMP/pasto-mv" --plan "$RUNNER_TEMP/pasto-service" --partial-audit "$RUNNER_TEMP/pasto-partial-audit" --out artifacts/roads --temporary "$RUNNER_TEMP/pasto-gtfs"
       - name: Audit estimated simultaneous vehicle demand
         run: python scripts/audit_scenario_fleet.py --feed "$RUNNER_TEMP/pasto-gtfs/gtfs-research.zip" --official research/official-routes-2021.csv --out artifacts/roads/fleet-scenario.json
+      - name: Compare Tesa historical fleet sensitivity without replacing preview
+        shell: bash
+        run: |
+          python scripts/build_research_gtfs.py --tesa-sensitivity --current "$RUNNER_TEMP/pasto-current" --official research/official-routes-2021.csv --assembled "$RUNNER_TEMP/pasto-assembled" --partial "$RUNNER_TEMP/pasto-mv" --plan "$RUNNER_TEMP/pasto-service" --partial-audit "$RUNNER_TEMP/pasto-partial-audit" --out "$RUNNER_TEMP/tesa-sensitivity-report" --temporary "$RUNNER_TEMP/tesa-sensitivity"
+          python scripts/audit_scenario_fleet.py --feed "$RUNNER_TEMP/tesa-sensitivity/gtfs-research.zip" --official research/official-routes-2021.csv --out artifacts/roads/tesa-sensitivity-fleet.json
+          cp "$RUNNER_TEMP/tesa-sensitivity-report/gtfs-research-summary.json" artifacts/roads/tesa-sensitivity-coverage.json
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
