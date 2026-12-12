@@ -3,7 +3,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from build_research_gtfs import frequency_rows,gtfs_time,calendar_rows,timing_period
+from build_research_gtfs import frequency_rows,gtfs_time,calendar_rows,timing_period,export_stop_distances
 
 class GTFSResearchTests(unittest.TestCase):
     def test_frequency_stagger(self):
@@ -15,6 +15,11 @@ class GTFSResearchTests(unittest.TestCase):
         self.assertEqual(gtfs_time(90061),"25:01:01")
         self.assertEqual(timing_period("weekday",21600),"peak")
         self.assertEqual(timing_period("saturday",21600),"offpeak")
+    def test_duplicate_chainage(self):
+        self.assertEqual(export_stop_distances([0,10,10,20,20]),([0,10,"","",20],[3,4]))
+        self.assertEqual(export_stop_distances([0,10,20]),([0,10,20],[]))
+        self.assertEqual(export_stop_distances([0,0.0001,10]),([0,"",10],[2]))
+        with self.assertRaises(ValueError):export_stop_distances([0,10,9])
     def test_calendar_exceptions(self):
         start=date(2026,12,24);end=date(2027,1,1)
         cal,exc=calendar_rows(start,end,{"weekday","saturday","sunday"},[date(2026,12,25),date(2026,12,27),date(2027,1,1)])
