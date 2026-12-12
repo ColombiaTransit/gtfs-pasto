@@ -14,6 +14,13 @@ class GraphHopperTests(unittest.TestCase):
         self.assertEqual(len(FULL),8)
         self.assertEqual(sum(len(s[2]) for s in LOCAL.values()),5)
         self.assertEqual(chunk_ranges(16),[(0,8),(7,15),(14,16)])
+    def test_shifted_seam_keeps_all_stops(self):
+        chunks=chunk_ranges(16,seam_avoid=(8,))
+        self.assertEqual(chunks,[(0,7),(6,15),(14,16)])
+        self.assertTrue(any(start<7<end-1 for start,end in chunks))
+        self.assertEqual(set(i for start,end in chunks for i in range(start,end)),set(range(16)))
+        with self.assertRaises(ValueError):
+            chunk_ranges(16,seam_avoid=(9,))
     def test_ordered_repeated_point(self):
         line=self.line([[0,0],[100,0],[100,100],[0,0],[0,100]])
         points=line[[0,2,3,4]]
