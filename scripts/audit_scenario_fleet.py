@@ -36,7 +36,7 @@ def main():
     operators={r["official_code"]:r["operator_as_printed"] for r in read_csv(a.official)}
     with zipfile.ZipFile(a.feed) as z:
         trips=load(z,"trips");st=load(z,"stop_times");freq=load(z,"frequencies")
-    windows=defaultdict(list);times=defaultdict(list);intervals=defaultdict(list)
+    windows=defaultdict(list);times=defaultdict(list);intervals=defaultdict(list);route_intervals=defaultdict(list)
     for r in freq:windows[r["trip_id"]].append(r)
     for r in st:times[r["trip_id"]].append(r)
     for r in trips:
@@ -54,6 +54,7 @@ def main():
         for t in starts:
             intervals[(day,"all")].append((t,t+duration))
             intervals[(day,op)].append((t,t+duration))
+            route_intervals[(day,op,r["route_id"])].append((t,t+duration))
     rows=[]
     for (day,op),spans in sorted(intervals.items()):
         stats=peak(spans)
@@ -63,7 +64,8 @@ def main():
         rows.append({"day":day,"historical_operator":op,**stats,"available_2022_scenario":available,
             "observed_2022":observed,"authorized_capacity_2022":capacity,
             "exceeds_2022_scenario_available":stats["peak_simultaneous"]>available})
-    result={"rows":rows,"source":"Avante Informe de Gestion 2022, PDF pages 39-40",
+    route_rows=[{"day":day,"historical_operator":op,"route_code":code,**peak(spans)} for (day,op,code),spans in sorted(route_intervals.items())]
+    result={"rows":rows,"route_breakdown":route_rows,"source":"Avante Informe de Gestion 2022, PDF pages 39-40",
       "source_url":"https://avante.gov.co/wp-content/uploads/2023/02/7.1-Informe-de-Gestion.pdf#page=39",
       "limitations":"Simulated departures at nominal headways; exact_times=0 does not promise these times. Concurrent in-service vehicles for this scenario only, no layover, deadhead, reserve, blocking, or interday carryover. Historical operator attribution and 2022 fleets are not current allocation or availability. This is diagnostic, not automatic frequency calibration."}
     a.out.write_text(json.dumps(result,indent=2))
