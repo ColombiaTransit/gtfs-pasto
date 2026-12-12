@@ -12,7 +12,6 @@ from collections import defaultdict
 from pathlib import Path
 from urllib.parse import urlsplit,urlunsplit
 import numpy as np
-import requests
 from correct_route_endpoints import SCALE,cumulative,interpolate
 
 FULL={
@@ -119,6 +118,7 @@ def parse_path(path,points):
                  "detours":detours(points,pos)}
 
 def request_chunk(session,url,points):
+    import requests
     body={"profile":"bus","points":points.tolist(),"points_encoded":False,
           "instructions":False,"calc_points":True,"ch.disable":True,"pass_through":True}
     mode="flexible_pass_through"
@@ -193,6 +193,7 @@ def main():
         a.out.mkdir(parents=True,exist_ok=True)
         (a.out/"graphhopper-report.json").write_text(json.dumps({"status":"blocked","reason":str(exc)},indent=2))
         raise SystemExit(str(exc)) from None
+    import requests
     session=requests.Session()
     session.headers.update({"Accept":"application/json","User-Agent":"ColombiaTransit Pasto routing research"})
     if cid:session.headers.update({"CF-Access-Client-Id":cid,"CF-Access-Client-Secret":secret})
