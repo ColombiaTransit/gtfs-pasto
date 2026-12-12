@@ -55,6 +55,29 @@ def select_departure(candidates,departure):
     return {"candidate_pattern_ids":sorted(eligible),
             "status":"unique_candidate" if len(eligible)==1 else "ambiguous" if eligible else "unmatched"}
 
+def reconcile_operator_departure(code,source,departure,candidates):
+    """Pinned E01 source conflict: the same directional MV serves all three starts.
+
+    The operator explicitly lists 06:05 from Udenar, five minutes before
+    the older RUTI window. Keep this as an operator-based candidate only
+    when the exact terminal IDs, partial path and expected time conflict
+    are still present. No general tolerance is applied to other lines.
+    """
+    result=select_departure(candidates,departure)
+    if result["status"]!="unmatched" or code!="E01" or departure!=21900:
+        return result
+    if norm(source["terminal_label"])!="UDENAR":return result
+    eligible=[r for r in candidates if r["pattern_id"]=="1000000380"
+              and r["origin_match"] and r["exact_partial_path"]
+              and r.get("first_stop_id")=="1265" and r.get("last_stop_id")=="4370"
+              and r["window"]["status"]=="ordered"
+              and r["window"]["start_s"]==22200 and r["window"]["end_s"]==23400]
+    if len(eligible)!=1 or len([r for r in candidates if r["origin_match"] and r["exact_partial_path"]])!=1:
+        return result
+    return {"candidate_pattern_ids":["1000000380"],"status":"unique_candidate",
+            "evidence":"operator_direction_override","source_window_delta_seconds":-300,
+            "source_window_status":"before_ruti_window"}
+
 def main():
     p=argparse.ArgumentParser()
     for arg in ("current","official","operator_mv","out","temporary"):
@@ -91,14 +114,15 @@ def main():
              "window_status":{day:parse_window(r["schedule"],i)["status"] for i,day in enumerate(DAYS,1)}}
         if code in early:
             row["origin_match"]=origin_match(code,r["rows"])
-            by_early[code].append({**row,"window":parse_window(r["schedule"],1)})
+            by_early[code].append({**row,"window":parse_window(r["schedule"],1),
+                                   "first_stop_id":r["ids"][0],"last_stop_id":r["ids"][-1]})
         results.append(row)
         print("PASTO_MV_PATH",json.dumps(row,ensure_ascii=False),flush=True)
     departure_rows=[]
     for code,source in early.items():
         departures,_=published_intervals(source)
         for t in departures:
-            row={"route_code":code,"departure_seconds":t,**select_departure(by_early[code],t)}
+            row={"route_code":code,"departure_seconds":t,**reconcile_operator_departure(code,source,t,by_early[code])}
             departure_rows.append(row)
             print("PASTO_MV_DEPARTURE",json.dumps(row,ensure_ascii=False),flush=True)
     exceptions=[]
@@ -123,7 +147,7 @@ def main():
     summary={"marked_patterns":len(results),"exact_partial_path_count":sum(r["exact_partial_path"] for r in results),
              "departure_candidate_counts":dict(Counter(r["status"] for r in departure_rows)),
              "unresolved_pattern_count":len(exceptions),
-             "limitations":"Exact stop subsequences support a partial-trip interpretation but do not confirm passenger boarding, service date, or origin matching beyond the stop label. Candidate departures are not assigned to a traveler timetable. No frequency inferred."}
+             "limitations":"Exact stop subsequences support a partial-trip interpretation. One pinned E01 operator direction override is five minutes outside the RUTI window. Passenger boarding and service date are not confirmed. Candidate departures are not assigned to a traveler timetable. No frequency inferred."}
     a.out.mkdir(parents=True,exist_ok=True);a.temporary.mkdir(parents=True,exist_ok=True)
     report={"summary":summary,"partial_patterns":results,"operator_departures":departure_rows,"schedule_exceptions":exceptions}
     (a.out/"partial-trip-audit.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
