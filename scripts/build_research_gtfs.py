@@ -24,6 +24,27 @@ def frequency_rows(block):
         if start<block["end_s"]:
             yield pid,start,block["end_s"],h*len(ids)
 
+def allocate_group(blocks):
+    """Preserve the nominal departure budget and prioritize expiring variants.
+
+    Keep the scenario's existing block start grid (no new departures). Carry
+    service history across blocks; an expiring short-window pattern must not
+    always lose to the same lexicographically first pattern. Frequency rows
+    remain regular within each block.
+    """
+    last_served={}
+    for i,block in enumerate(blocks):
+        ids=block["active_pattern_ids"];h=block["group_headway_s"]
+        if h<=0 or not ids or len(ids)!=len(set(ids)):
+            raise ValueError("Invalid group frequency block")
+        # Earliest final active boundary first for never-served variants,
+        # followed by least recently served. Do not assign beyond a window.
+        next_ids=set(blocks[i+1]["active_pattern_ids"]) if i+1<len(blocks) and blocks[i+1]["start_s"]==block["end_s"] else set()
+        ordered=sorted(ids,key=lambda pid:(pid in next_ids,pid in last_served,last_served.get(pid,-1),pid))
+        for pid,start,end,headway in frequency_rows({**block,"active_pattern_ids":ordered}):
+            last_served[pid]=start+((end-1-start)//headway)*headway
+            yield pid,start,end,headway
+
 def timing_period(day,start):
     return "peak" if day=="weekday" and (21600<=start<32400 or 57600<=start<68400) else "offpeak"
 
@@ -123,10 +144,12 @@ def main():
             freq.append({"trip_id":tid,"start_time":gtfs_time(start),"end_time":gtfs_time(end),
                          "headway_secs":headway,"exact_times":0})
         used_patterns.add(pid);used_services.add(day);used_routes.add(code);counts[kind]+=1
+    expected_frequency_pairs={(pid,g["day_type"]) for g in plan["frequency_scenario"] for block in g["blocks"] for pid in block["active_pattern_ids"]}
+    served_frequency_pairs=set()
     for g in plan["frequency_scenario"]:
-        for block in g["blocks"]:
-            for pid,start,end,h in frequency_rows(block):
-                add_trip(pid,g["day_type"],start,end,h)
+        for pid,start,end,h in allocate_group(g["blocks"]):
+            add_trip(pid,g["day_type"],start,end,h)
+            served_frequency_pairs.add((pid,g["day_type"]))
     partial=json.loads((a.partial_audit/"partial-trip-audit.json").read_text())
     skipped=[]
     for r in partial["operator_departures"]:
@@ -172,6 +195,7 @@ def main():
             "stop_count":len(used_stops),"trip_count":len(trips),"stop_time_count":len(times),
             "frequency_rows":len(freq),"trip_types":dict(counts),"calendar_exception_count":len(exceptions),
             "stop_distance_omissions_by_pattern":distance_omissions,
+            "frequency_pattern_day_pairs_unserved":[list(x) for x in sorted(expected_frequency_pairs-served_frequency_pairs)],
             "unused_pattern_ids":sorted(set(patterns)-used_patterns),"skipped_departure_patterns":skipped,
             "limitations":"Estimated headways and running times, provisional operator matches, holiday=Sunday policy. Source reuse confirmed by maintainer; passenger service remains unverified. Redundant projected stop distances omitted, not fabricated. Editor preview only after canonical validation."}
     (a.out/"gtfs-research-summary.json").write_text(json.dumps(report,indent=2))
