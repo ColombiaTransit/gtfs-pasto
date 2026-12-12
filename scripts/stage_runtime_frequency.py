@@ -12,6 +12,7 @@ from audit_route_baseline import records,mv,norm,aliases,clock
 from audit_service_windows import parse_window,read_csv,DAYS
 from assemble_geometry_candidates import project_ordered
 from correct_route_endpoints import cumulative
+from refine_terminal_projection import TARGETS,refine_terminal
 
 # 2022–2023 municipal commercial-speed benchmark (includes stops);
 # do not add dwell again. These are historical network-wide averages.
@@ -89,6 +90,8 @@ def main():
             points=np.array([[float(r["X_COORD"]),float(r["Y_COORD"])] for r in rr])
             try:
                 positions,offset=project_ordered(line,points)
+                if pid in TARGETS:
+                    positions,offset,report['terminal_projection']=refine_terminal(line,points,positions,offset)
                 timings={period:timing_offsets(positions,speed) for period,speed in SPEED_KMH.items()}
                 report.update(timing_status="historical_speed_estimate",
                     shape_status=f["properties"]["status"],length_m=round(float(cumulative(line)[-1]),2),

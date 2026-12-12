@@ -100,6 +100,7 @@ def main():
     for arg in ("current","official","assembled","partial","plan","partial_audit","out","temporary"):
         p.add_argument("--"+arg.replace("_","-"),type=Path,required=True)
     p.add_argument("--start",type=date.fromisoformat,default=date.today())
+    p.add_argument("--tesa-sensitivity",action="store_true",help="Compare slower Tesa intervals without replacing the editor scenario")
     a=p.parse_args()
     import holidays
     plan=json.loads((a.plan/"staging-plan.json").read_text())
@@ -150,7 +151,8 @@ def main():
     # matched MV pattern/day only. Other day windows remain eligible.
     mapped={(r["candidate_pattern_ids"][0],"weekday") for r in partial["operator_departures"]
             if r["status"]=="unique_candidate" and r["candidate_pattern_ids"][0] in patterns}
-    groups,links=integrated_groups(patterns,stop_rows,official,mapped)
+    override={"Tesa":{"peak":22,"offpeak":25,"saturday":25,"sunday":20}} if a.tesa_sensitivity else {}
+    groups,links=integrated_groups(patterns,stop_rows,official,mapped,override)
     expected_frequency_pairs={(pid,g["day_type"]) for g in groups for block in g["blocks"] for pid in block["active_pattern_ids"]}
     served_frequency_pairs=set()
     for g in groups:
@@ -205,7 +207,8 @@ def main():
             "unused_pattern_ids":sorted(set(patterns)-used_patterns),
             "mv_patterns_in_feed":sum(patterns[pid]["marked"] for pid in used_patterns),
             "corridor_groups":len({g["group_id"] for g in groups}),
-            "operator_frequency_scenario_minutes":{"default":DEFAULT,**OPERATOR_SCENARIO},
+            "operator_frequency_scenario_minutes":{"default":DEFAULT,**OPERATOR_SCENARIO,**override},
+            "scenario_name":"tesa_sensitivity" if a.tesa_sensitivity else "editor_baseline",
             "operator_mv_pattern_day_override":[list(x) for x in sorted(mapped)],
             "unmatched_operator_departures":sum(r["status"]!="unique_candidate" for r in partial["operator_departures"]),
             "mv_group_links":links,"skipped_departure_patterns":skipped,

@@ -76,7 +76,7 @@ def group_patterns(patterns,stops):
             groups.append({"route_code":code,"patterns":g})
     return groups,links
 
-def blocks_for_day(patterns,day,operator,excluded):
+def blocks_for_day(patterns,day,operator,excluded,settings_override=None):
     intervals=[]
     for p in patterns:
         if (p["pattern_id"],day) in excluded:continue
@@ -86,7 +86,7 @@ def blocks_for_day(patterns,day,operator,excluded):
     cuts={x for _,lo,hi in intervals for x in (lo,hi)}
     for lo,hi,_ in SCENARIO[day]:cuts.update((lo,hi))
     result=[]
-    settings=OPERATOR_SCENARIO.get(operator,DEFAULT)
+    settings=(settings_override or {}).get(operator,OPERATOR_SCENARIO.get(operator,DEFAULT))
     for lo,hi in zip(sorted(cuts),sorted(cuts)[1:]):
         if hi<=lo:continue
         active=sorted(p["pattern_id"] for p,a,b in intervals if a<=lo and b>=hi)
@@ -97,14 +97,14 @@ def blocks_for_day(patterns,day,operator,excluded):
                        "active_pattern_ids":active})
     return result
 
-def integrated_groups(patterns,stops,official,excluded):
+def integrated_groups(patterns,stops,official,excluded,settings_override=None):
     groups,links=group_patterns(patterns,stops)
     result=[]
     for i,g in enumerate(groups,1):
         code=g["route_code"]
         op=official[code]["operator_as_printed"]
         for day in ("weekday","saturday","sunday"):
-            blocks=blocks_for_day(g["patterns"],day,op,excluded)
+            blocks=blocks_for_day(g["patterns"],day,op,excluded,settings_override)
             if blocks:
                 result.append({"route_code":code,"group_id":i,"day_type":day,
                                "historical_operator":op,"blocks":blocks})
