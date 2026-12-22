@@ -1,0 +1,760 @@
+stop_id,stop_name,lat,lon
+1005,Genoy,1.26834,-77.33501
+1010,Daza,1.26557,-77.2765
+1015,Briceño,1.23972,-77.30626
+1020,Briceño,1.23964,-77.30639
+1025,Briceño,1.23978,-77.3064
+1030,Briceño,1.23977,-77.30639
+1035,Briceño,1.23976,-77.30633
+1040,Puente Tabla,1.2378,-77.23619
+1045,Sol de Oriente Calle 40,1.23744,-77.27041
+1050,Sol de Oriente,1.23731,-77.2701
+1055,Sol de Oriente Calle 39B,1.23705,-77.2705
+1060,Calle 40 Carrera 28,1.23691,-77.26907
+1065,Calle 40 Carrera 28,1.23696,-77.26954
+1070,Iglesia Puente Tabla,1.23633,-77.23563
+1075,Quillotocto Calle 39,1.23588,-77.27081
+1080,Portal de Aranda,1.23616,-77.26774
+1085,Quillotocto Calle 38A,1.23592,-77.27066
+1090,Portal de Aranda,1.23581,-77.26756
+1095,Puente Tabla,1.23566,-77.23559
+1100,Villa Campestre,1.2354,-77.30046
+1105,Portal de Aranda Calle 40 Cra 26,1.23477,-77.26621
+1110,Villa Campestre,1.23534,-77.30064
+1115,Santa Rita,1.23457,-77.29008
+1120,Portal de Aranda Calle 40 Cra 26,1.23471,-77.2667
+1125,Quillotocto Manzana E,1.23436,-77.27068
+1130,Chapultepec,1.2343,-77.28761
+1135,Quillotocto Calle 37A,1.23411,-77.27053
+1140,Briceño,1.23967,-77.3062
+1145,Santa Rita,1.23391,-77.28962
+1150,Zarama,1.23345,-77.28586
+1155,Los Sauces,1.23333,-77.28656
+1160,Colegio Seminario,1.23358,-77.29794
+1165,Santa Rita,1.23345,-77.29093
+1170,Colegio Seminario,1.23316,-77.29762
+1175,Puente Tabla,1.23332,-77.2352
+1180,Villa Nueva,1.23342,-77.26583
+1185,Villa Nueva,1.23295,-77.2659
+1190,La Playita,1.23258,-77.28934
+1195,Puente Tabla,1.23263,-77.2353
+1200,Piscina Semiolímpica,1.23246,-77.27043
+1205,Nuevo Sol Manzana 29,1.23245,-77.27054
+1210,Nuevo Sol Manzana 22,1.23201,-77.27198
+1215,Rincón de Aranda,1.23182,-77.26573
+1225,Pinos del Norte,1.23194,-77.28726
+1230,Calle 19B Carrera 44A,1.23168,-77.28854
+1235,Rincón de Aranda,1.23174,-77.26556
+1240,Morasurco,1.2314,-77.28458
+1245,UDENAR - Facultad Veterinaria,1.23157,-77.29464
+1250,Nuevo Horizonte,1.23116,-77.26789
+1255,Nuevo Horizonte,1.23094,-77.26775
+1260,Villa Nueva,1.23173,-77.26632
+1265,UDENAR - Facultad Veterinaria,1.23157,-77.29463
+1270,Villa Nueva,1.23173,-77.26638
+1275,UDENAR - Entrada Peatonal,1.23109,-77.29352
+1280,Villa Nueva,1.23173,-77.26644
+1285,Prados del Norte,1.23234,-77.26589
+1290,Pandiaco Calle 19A,1.23083,-77.28856
+1295,Villas del Norte,1.23102,-77.26851
+1300,Prados del Norte,1.23213,-77.26581
+1305,UDENAR - Entrada Peatonal,1.23086,-77.29354
+1310,Villas del Norte,1.23058,-77.26876
+1315,Nuevo Sol Calle 34,1.2305,-77.27091
+1320,Nueva Aranda III,1.23062,-77.27079
+1325,Puente Tabla,1.23034,-77.23465
+1330,Pandiaco,1.23034,-77.28812
+1335,Nuevo Sol Manzana 9,1.23026,-77.2725
+1340,Nueva Aranda III,1.23012,-77.27021
+1345,Manacá,1.23057,-77.28553
+1350,Puente Tabla,1.23004,-77.23388
+1355,Nueva Aranda III Carrera 28,1.23004,-77.27055
+1360,Universidad Cooperativa,1.22971,-77.29064
+1365,Cujacal,1.22968,-77.24977
+1370,Av. Los Estudiantes - Castilla,1.22977,-77.28374
+1375,Universidad Cooperativa,1.22933,-77.29028
+1380,Prados del Norte,1.22946,-77.26457
+1385,Cujacal,1.22954,-77.251
+1390,Cujacal,1.22901,-77.25132
+1395,Prados del Norte,1.22886,-77.26483
+1400,Av. Los Estudiantes - Castilla,1.22906,-77.28368
+1405,Nuevo Sol Manzana 6,1.22882,-77.27121
+1410,Villa María,1.22858,-77.28864
+1415,Nueva Aranda,1.22852,-77.27111
+1420,Villa María,1.22852,-77.28885
+1425,Puente Tabla,1.22778,-77.23371
+1430,Nueva Aranda,1.22754,-77.27168
+1435,Puente Tabla,1.22762,-77.23333
+1440,Villa del Parque,1.22747,-77.28763
+1445,La Floresta,1.22721,-77.26749
+1450,Calle 31C Carrera 28,1.22725,-77.26915
+1455,La Libertad,1.22728,-77.27326
+1460,Figueroa,1.2272,-77.29318
+1465,Figueroa,1.22714,-77.2931
+1470,Laureles Manzana 19,1.22678,-77.2968
+1475,CEDENAR,1.22692,-77.28258
+1480,Carrera 47 Calle 14D,1.22697,-77.29529
+1485,Calle 31C Carrera 28,1.22662,-77.26874
+1490,Figueroa Manzana 39,1.2267,-77.29462
+1495,El Dorado,1.22686,-77.28729
+1505,CEDENAR,1.2265,-77.28216
+1510,Sagrada Familia,1.2266,-77.28342
+1515,Valle de Atríz,1.22666,-77.28595
+1520,Portal de la Colina,1.22554,-77.29135
+1525,Niño Jesús de Praga,1.22593,-77.27284
+1530,Santa Matilde,1.22701,-77.26569
+1535,Cruce la Alianza,1.22631,-77.2327
+1540,Santa Matilde,1.2264,-77.2658
+1545,Cujacal,1.22608,-77.25603
+1550,La Colina,1.22621,-77.28786
+1555,Palermo,1.22611,-77.28535
+1560,Portal de la Colina,1.22526,-77.29126
+1565,Cruce la Alianza,1.22573,-77.23256
+1570,Cujacal,1.22591,-77.25558
+1575,Altos de la Colina,1.22559,-77.29595
+1580,Altos de la Colina,1.22532,-77.29644
+1585,Cujacal,1.22544,-77.26018
+1590,Terrazas del Norte,1.22523,-77.26816
+1595,Cujacal,1.22554,-77.25962
+1600,Carrera 42A Calle 16B,1.22527,-77.28877
+1605,Terrazas del Norte,1.22526,-77.26803
+1610,Clínica Palermo,1.22486,-77.28507
+1615,Cementerio,1.22478,-77.27376
+1620,El Refugio,1.22453,-77.29023
+1625,Calle 18 Carrera 36,1.22457,-77.28505
+1630,Cujacal Bajo,1.2256,-77.26509
+1635,Panamericana Calle 16,1.22444,-77.28616
+1640,Carrera 43 Calle 16,1.22409,-77.2907
+1645,Santa Matilde,1.22404,-77.26783
+1650,Altavista,1.22481,-77.29634
+1655,Corazón de Jesús Manzana 4,1.22372,-77.26763
+1660,Cujacal Bajo,1.22601,-77.26524
+1665,Bellavista,1.22396,-77.27315
+1670,Calle 16 Carrera 42D,1.22375,-77.29078
+1675,Bellavista,1.22368,-77.27299
+1680,Diagonal 16 Carrera 41,1.22367,-77.28999
+1685,Av. Los Estudiantes Carrera 32B,1.22365,-77.28099
+1690,Universidad Mariana,1.22357,-77.28381
+1695,Av. Los Estudiantes Carrera 32,1.22382,-77.28083
+1700,Hospital San Rafael,1.22351,-77.29125
+1705,Universidad Mariana,1.22327,-77.28379
+1710,Panamericana Paraná,1.22306,-77.28593
+1715,Hospital Infantil,1.22295,-77.27981
+1720,Corazón de Jesús Calle 29A,1.22251,-77.26812
+1725,Marquetalia,1.22267,-77.27391
+1730,Club Colombia,1.22236,-77.28886
+1735,Corazón de Jesús Calle 29A,1.22254,-77.26788
+1740,San Juan de Dios,1.22244,-77.29066
+1745,Liceo Maridíaz,1.22183,-77.28248
+1750,Maridíaz Calle 18,1.22205,-77.28241
+1755,Los Nogales,1.22168,-77.28702
+1760,Vía Cujacal,1.22169,-77.26393
+1765,Las Cuadras Calle 20 Cra 31B,1.22155,-77.27977
+1770,Santa Ana,1.2215,-77.28764
+1775,Corazón de Jesús Calle 28A,1.22134,-77.26941
+1780,Corazón de Jesús Calle 28A,1.22144,-77.26911
+1785,San Juan de Dios Carrera 41,1.22147,-77.29012
+1790,Vía Cujacal,1.22136,-77.26381
+1795,Sindagua,1.22076,-77.26372
+1800,Las Cuadras Calle 19,1.22119,-77.28074
+1805,El Carmen,1.22073,-77.27305
+1810,Sañudo,1.22063,-77.27876
+1815,Las Margaritas IV,1.22055,-77.29062
+1820,Capilla las Visitandinas,1.2202,-77.28278
+1825,Ezequiel Moreno,1.22018,-77.2658
+1830,Villa Colombia,1.22003,-77.26566
+1835,El Carmen,1.22007,-77.27338
+1840,Parque Infantil,1.22021,-77.28131
+1845,Panamericana Calle 14,1.22002,-77.28759
+1850,Vía Puente Tabla,1.2199,-77.23532
+1855,Parque Infantil,1.21966,-77.28098
+1860,Torres de Pubenza,1.21999,-77.28911
+1865,Calle 16 Carrera 33,1.21964,-77.28529
+1870,Altavista,1.21949,-77.26861
+1875,Vía Puente Tabla,1.21947,-77.2354
+1880,Hospital Civil,1.21957,-77.2697
+1885,Altavista,1.21942,-77.26854
+1890,Hospital Civil,1.21894,-77.27001
+1895,Mariluz II,1.21918,-77.29253
+1900,Los Exágonos,1.21895,-77.28856
+1905,Carrera 29 Calle 19,1.21884,-77.27925
+1910,San Ezequiel,1.21884,-77.26665
+1915,Calle 16 Carrera 31,1.21863,-77.28389
+1920,Colegio Pedagógico,1.21876,-77.27424
+1925,San Diego Norte,1.21828,-77.26678
+1930,Calle 18 Carrera 29,1.21866,-77.28048
+1935,San Ignacio Calle 15,1.21855,-77.28446
+1940,Las Orquídeas,1.21844,-77.26314
+1945,Parque Infantil,1.21859,-77.28207
+1950,Colegio Pedagógico,1.21829,-77.27409
+1955,Mariluz III,1.21841,-77.29395
+1960,Calle 20 Carrera 28,1.21843,-77.27839
+1965,Casa San Ignacio,1.2185,-77.28508
+1970,Las Orquídeas,1.2181,-77.26342
+1975,Sindamanoy,1.21807,-77.29421
+1980,Colegio Pedagógico,1.218,-77.27517
+1985,Marcos de la Rosa,1.21827,-77.27733
+1990,Carrera 29 Calle 17,1.21798,-77.28092
+1995,Marcos de la Rosa,1.21784,-77.2769
+2000,Unicentro - La Castellana,1.21787,-77.28911
+2005,El Calvario,1.21765,-77.2709
+2010,El Calvario,1.21749,-77.27092
+2015,Vía Puente Tabla,1.21749,-77.23746
+2020,Sindamanoy,1.21772,-77.29252
+2025,La Cuesta,1.21707,-77.29122
+2030,San Diego Norte,1.21686,-77.26619
+2035,Carmelitas,1.21734,-77.28109
+2040,Calle 19 Carrera 27,1.21731,-77.27903
+2045,Bomboná Calle 14,1.2172,-77.2843
+2050,Vía Puente Tabla,1.21719,-77.23786
+2055,Calle 18 Carrera 27,1.21704,-77.27986
+2060,Gualcaloma,1.21696,-77.29555
+2065,Unicentro - Panamericana,1.21718,-77.28922
+2070,Carrera 27 Calle 18,1.21682,-77.27916
+2075,Bomboná,1.21705,-77.28336
+2080,San Diego Norte,1.2167,-77.26623
+2085,Policía Calle 20,1.21665,-77.27765
+2090,San Andrés,1.21676,-77.28172
+2095,Belalcázar,1.21649,-77.2729
+2100,Villas del Prado,1.2166,-77.26436
+2105,Bomboná,1.21653,-77.28354
+2110,Alcázares,1.21654,-77.26904
+2115,La Castellana,1.21624,-77.29011
+2120,Gualcaloma,1.21653,-77.29623
+2125,Belalcázar,1.21648,-77.27263
+2130,Unicentro - Calle 11,1.21623,-77.28916
+2135,Alcázares,1.21622,-77.26897
+2140,Éxito Centro,1.21614,-77.27949
+2145,Jorge Giraldo,1.21622,-77.29343
+2150,Calle 22A Carrera 24,1.21619,-77.27486
+2155,Jorge Giraldo,1.21623,-77.29299
+2160,Carrera 27 Calle 16,1.21603,-77.28098
+2165,Gualcaloma Manzana G,1.21595,-77.29762
+2170,Carrera 30A Calle 12,1.21554,-77.28669
+2175,El Nogal,1.21583,-77.27445
+2180,Calle 15 Carrera 27,1.21601,-77.28252
+2185,Aquine Alto II,1.21559,-77.26996
+2190,Javeriano Calle 21,1.21576,-77.27635
+2195,Vía perimetral,1.21567,-77.23874
+2200,Panorámico,1.21537,-77.29765
+2205,Dos Puentes,1.21526,-77.27588
+2210,Carrera 27 Calle 14,1.21534,-77.28249
+2215,Cristo Rey,1.215,-77.27695
+2220,Vía perimetral,1.21521,-77.23883
+2225,Aquine Alto II,1.21578,-77.27028
+2230,Bomberos Calle 22,1.21491,-77.27501
+2235,San Ignacio Calle 11A,1.215,-77.28633
+2240,Villa Elena,1.21486,-77.26988
+2245,Aquine III Sector III,1.21479,-77.27269
+2250,Carlos Pizarro,1.21419,-77.26473
+2255,Rincón de la Aurora,1.21467,-77.28853
+2260,Bomberos Carrera 23,1.21475,-77.27469
+2265,Calle 16 Carrera 25,1.21452,-77.28074
+2270,La Aurora,1.2145,-77.28705
+2275,Liceo UDENAR,1.21435,-77.2918
+2280,Carlos Pizarro,1.21458,-77.26471
+2285,Teatro Imperial,1.21436,-77.28223
+2290,Anganoy,1.21426,-77.29898
+2295,Anganoy Carrera 34 Sur,1.21412,-77.30069
+2300,Anganoy,1.21418,-77.29739
+2305,Iglesia Anganoy,1.21407,-77.29903
+2310,Iglesia Anganoy,1.2139,-77.2993
+2315,Anganoy,1.21393,-77.30106
+2320,Las Acacias,1.21343,-77.29137
+2325,Liceo UDENAR,1.21359,-77.29235
+2330,Calle 21 Carrera 22,1.21384,-77.27552
+2335,Calle 20 Carrera 22,1.21358,-77.27632
+2340,San Felipe,1.21351,-77.28526
+2345,Anganoy,1.21361,-77.30231
+2350,Notaría Cuarta,1.21362,-77.27708
+2355,San Diego,1.21353,-77.29458
+2360,La Aurora,1.21373,-77.28716
+2365,Los Andes,1.21343,-77.29438
+2370,Aquine II,1.21362,-77.27276
+2375,Calle 15 Carrera 24,1.21338,-77.28131
+2380,San Felipe,1.21322,-77.28482
+2385,Ancianato,1.2132,-77.26391
+2390,San Agustín,1.21337,-77.27934
+2395,Santa María,1.213,-77.29674
+2400,Villa Aurora,1.21309,-77.28909
+2405,Ancianato,1.21321,-77.26415
+2410,Calle 14 Carrera 24,1.21293,-77.28203
+2415,Rosales,1.21277,-77.29741
+2420,UDENAR Centro,1.21254,-77.27741
+2425,Panamericana - Villa Vergel,1.2124,-77.29226
+2430,Aquine IV,1.21231,-77.27382
+2435,Buesaquillo,1.21229,-77.24127
+2440,Carrera 23 Calle 15,1.2122,-77.28025
+2445,Calle 11 Carrera 24,1.21175,-77.28451
+2450,Rosales III,1.2119,-77.29941
+2455,CAM Anganoy Carrera 33 Sur,1.2119,-77.29908
+2460,Normal,1.21238,-77.28617
+2465,La Panadería,1.21216,-77.27534
+2470,Corporación,1.21169,-77.27175
+2475,CAM Anganoy,1.21133,-77.30025
+2480,Villa Recreo,1.21144,-77.26252
+2485,El Obrero Carrera 25 Calle 8,1.21152,-77.28642
+2490,Buesaquillo,1.2114,-77.24167
+2495,Calle 16 Carrera 22,1.21125,-77.27931
+2500,Complejo Bancario,1.21126,-77.27737
+2505,Corporación Carrera 19,1.21135,-77.27199
+2510,Santiago Carrera 22A,1.2117,-77.28062
+2515,La Carolina Calle 25,1.21121,-77.26139
+2520,Panamericana Carrera 33,1.21134,-77.29202
+2525,Parque de Los Periodistas Calle 21,1.21105,-77.27443
+2526,Parque de Los Periodistas Calle 22,1.21158,-77.2743
+2530,Parque de Los Periodistas,1.21142,-77.27398
+2535,San Andresito Calle 15,1.21055,-77.27994
+2540,Calle 17 Amorel,1.21058,-77.27817
+2545,Panamericana - Primavera,1.21018,-77.29176
+2550,Carrera 19 Calle 22,1.21082,-77.27271
+2555,Colegio Antonio Nariño,1.21027,-77.28796
+2560,La Carolina Calle 24,1.21014,-77.2611
+2565,Villa Recreo II,1.21013,-77.26241
+2570,Plaza del Carnaval,1.20989,-77.27626
+2575,Carrera 20A Calle 15,1.20997,-77.27852
+2580,San Andresito Carrera 22,1.21078,-77.27936
+2585,María Goretti Carrera 21A,1.20978,-77.27916
+2590,Calle 17 Carrera 20,1.20978,-77.2778
+2595,Cresemillas,1.20982,-77.28886
+2600,Colegio San Francisco de Asís,1.20964,-77.28257
+2605,Panamericana Carrera 26,1.20935,-77.29027
+2610,Buesaquillo,1.20935,-77.24308
+2615,Capusigra,1.20912,-77.28947
+2620,Alcaldía Centro,1.20899,-77.27639
+2625,Buesaquillo,1.20901,-77.24322
+2630,Los Sauces Calle 23,1.20831,-77.26074
+2635,María Goretti Calle 14,1.20845,-77.27943
+2640,Calle 17 Carrera 19,1.20873,-77.27707
+2645,Carrera 22 Calle 13,1.20863,-77.28104
+2650,Barrio Boyacá,1.20845,-77.28385
+2655,Gualcalá,1.20825,-77.26039
+2660,Av. Mijitayo Calle 10 Este,1.20832,-77.29051
+2665,Avenida Colombia,1.20756,-77.27174
+2670,Av. Las Américas Calle 16,1.20813,-77.27718
+2675,INEM,1.20828,-77.28939
+2680,Balcones del Este,1.20807,-77.26216
+2685,Buesaquillo,1.20804,-77.24292
+2690,Avenida Colombia,1.20784,-77.2722
+2695,Carrera 22B Calle 8,1.20796,-77.28459
+2700,Panamericana Carrera 22F,1.20798,-77.28849
+2705,Bellavista,1.20762,-77.28315
+2710,Buesaquillo,1.20763,-77.24324
+2715,Vírgen de Anganoy,1.20702,-77.29935
+2720,El Edén,1.20728,-77.29205
+2725,Av. Las Américas Calle 13,1.20708,-77.28012
+2730,Vírgen de Anganoy,1.20677,-77.2991
+2735,Mijitayo Colegio Filipense,1.20674,-77.2925
+2740,San Juan Bosco,1.20676,-77.27545
+2745,Éxito Panamericana,1.20656,-77.28666
+2750,Éxito Carrera 22B,1.20663,-77.28567
+2755,Iglesia Buesaquillo,1.20654,-77.2452
+2760,Escuela Kennedy,1.2062,-77.26484
+2765,San Juan Bosco,1.20652,-77.27612
+2770,Éxito Carrera 22B,1.20647,-77.2856
+2775,Iglesia Buesaquillo,1.20632,-77.24569
+2780,Parque Bolívar,1.20614,-77.26965
+2785,Torre Andina,1.20606,-77.28076
+2790,Panamericana Sumatambo,1.20626,-77.28678
+2795,Alkosto,1.206,-77.26629
+2800,Villa Adriana María,1.2061,-77.26139
+2805,Escuela Kennedy,1.20604,-77.26467
+2810,Colegio San Felipe,1.20597,-77.29345
+2815,Parque de Baviera,1.20613,-77.26326
+2820,Parque Bolívar,1.20605,-77.27003
+2825,Santa Catalina,1.20581,-77.25724
+2830,Colegio San Felipe,1.20565,-77.29427
+2835,Colegio Santo Sepulcro,1.20571,-77.26689
+2840,Santa Catalina,1.20564,-77.25673
+2845,Cruce Vía la Laguna,1.20573,-77.24776
+2850,SENA,1.20562,-77.25278
+2855,Vía Buesaquillo,1.20543,-77.25045
+2860,Iglesia Cristiana,1.20555,-77.24946
+2865,SENA,1.20549,-77.25313
+2870,Parque de Baviera,1.20516,-77.26284
+2875,Las Brisas,1.20541,-77.25113
+2880,Cruce Vía a Laguna,1.20542,-77.24779
+2885,Calle 5 Sur Carrera 24A,1.20536,-77.29259
+2890,Carrera 22B Calle 1A,1.2053,-77.28653
+2895,Calle 22E Manzana 11,1.20523,-77.28781
+2900,Av. Julián Bucheli Carrera 16A,1.20526,-77.27841
+2905,Las Brisas,1.20528,-77.25159
+2910,Santa Mónica,1.20546,-77.25511
+2915,Atahualpa,1.2055,-77.28069
+2920,Alahambra,1.2051,-77.27474
+2925,Nuevo Santa Mónica,1.20527,-77.25375
+2930,Vía La Laguna,1.20512,-77.21141
+2935,Hospital Departamental,1.2052,-77.26886
+2940,Hospital Departamental,1.20526,-77.2691
+2945,Único,1.20516,-77.26004
+2950,Único,1.20508,-77.26067
+2955,Guamuez Manzana H,1.20501,-77.2581
+2960,Parque Coca Cola,1.20484,-77.2945
+2965,Panamericana Calle 2,1.20477,-77.28493
+2970,Nuevo Santa Mónica,1.20508,-77.25415
+2975,Guamuez Manzana B,1.20502,-77.25726
+2980,Calle 22E Manzana 12,1.20496,-77.28802
+2985,Secretaría Bienestar Social,1.20476,-77.29549
+2990,Parque Bolívar,1.2047,-77.26971
+2995,Sumatambo Carrera 22,1.2049,-77.28667
+3000,Caicedonia,1.20487,-77.25353
+3005,La Laguna,1.20495,-77.21034
+3006,La Laguna,1.2042,-77.21013
+3010,Calle 6 Sur Carrera 25,1.20509,-77.29353
+3015,Coliseo Sergio A. Ruano Calle 15,1.20484,-77.27872
+3020,Santa Catalina,1.20482,-77.25613
+3025,Hospital Departamental,1.20485,-77.2675
+3030,Vía la Laguna,1.20483,-77.21155
+3035,Villa Flor I,1.2046,-77.25826
+3040,Parroquia Fátima,1.20462,-77.27351
+3045,Calle 4 Sur Carrera 23A,1.20453,-77.29074
+3050,Hospital Departamental,1.20444,-77.2676
+3055,Calle 22 Carrera 13 Este,1.20439,-77.24981
+3060,Parque Bolívar,1.20448,-77.26973
+3065,Parroquia Fátima,1.20448,-77.2736
+3070,Calle 6 Sur Manzana 21,1.20435,-77.2929
+3075,Coliseo Sergio A. Ruano Calle 12,1.20427,-77.27974
+3080,Calle 22 Carrera 13 Este,1.20441,-77.24969
+3085,Mijitayo Alto,1.20393,-77.29732
+3090,Champagnat,1.20393,-77.27655
+3095,Santa Mónica,1.20408,-77.25504
+3100,Caicedonia,1.20421,-77.25366
+3105,Fátima Carrera 13,1.20384,-77.27405
+3110,Hospital Departamental,1.204,-77.26761
+3115,Calle 4 Sur Carrera 22A,1.20391,-77.28682
+3120,La Esmeralda,1.20391,-77.266
+3125,Tamasagra I,1.20399,-77.29391
+3130,Calle 17 Carrera 13,1.20378,-77.27508
+3135,Panamericana Atahualpa,1.20374,-77.28306
+3140,Cyrgo,1.20365,-77.28353
+3145,Calle 5 Sur Carrera 23,1.20375,-77.2911
+3150,Tamasagra I,1.20364,-77.29358
+3155,Bienestar Familiar,1.2037,-77.2634
+3160,Santacruz,1.2038,-77.26749
+3165,Calle 16 Carrera 13,1.20364,-77.27535
+3170,Carrera 22E 3 Sur,1.20355,-77.28969
+3175,Carrera 22E 3 Sur,1.20368,-77.2897
+3180,Santa Mónica,1.20367,-77.25522
+3185,Calle 1 Sur Carrera 21A,1.20335,-77.28627
+3190,Champagnat,1.20357,-77.27693
+3195,Mercedario,1.20347,-77.26055
+3200,Calle 6 Sur Tamasagra,1.20288,-77.29189
+3205,Vía la Laguna,1.20328,-77.215
+3210,Carrera 9 Calle 19,1.20318,-77.26977
+3215,Manzana G Santa Mónica,1.20284,-77.25685
+3220,Agualongo,1.20308,-77.28788
+3225,Carrera 22B Calle 3 Sur,1.20299,-77.28814
+3230,Chile Carrera 9,1.20301,-77.26955
+3235,La Esmeralda,1.20278,-77.26552
+3240,Agualongo Manzana 18,1.20274,-77.28727
+3245,Fátima Carrera 11,1.20242,-77.2724
+3250,Calle 3 Bis Sur,1.20282,-77.2888
+3255,Vía a la Laguna,1.20281,-77.21142
+3260,Vía a la Laguna,1.20284,-77.21202
+3265,Santa Bárbara Carrera 1E,1.20264,-77.26096
+3270,Carrera 11 Calle 20,1.20263,-77.27127
+3275,EMPOPASTO,1.20227,-77.2995
+3280,Tamasagra Manzana 28,1.20262,-77.29364
+3285,Calle 21B Carrera 5E,1.20256,-77.25873
+3290,Tamasagra Manzana 8,1.20247,-77.29147
+3295,Bernal,1.20248,-77.26545
+3300,Villa Flor II Manzana 12,1.20245,-77.25746
+3305,Panamericana San Miguel,1.20229,-77.28124
+3310,Tamasagra Manzana 28,1.20232,-77.29365
+3315,Las Mercedes,1.20225,-77.26433
+3320,Chile Carrera 7,1.20228,-77.26846
+3325,EMPOPASTO,1.20221,-77.29952
+3330,Julián Bucheli,1.20219,-77.27887
+3335,Niza,1.20216,-77.28145
+3340,Villa de los Ríos,1.20214,-77.29775
+3345,Calle 17 Carrera 11,1.20209,-77.27319
+3350,Calle 18A Carrera 10,1.20201,-77.27121
+3355,Vía la Laguna,1.20214,-77.21487
+3360,Villa Flor II Carrera 9 Este,1.20207,-77.25544
+3365,Las Mercedes Carrera 4,1.20171,-77.26478
+3370,Villa Flor II Carrera 9E,1.20166,-77.25534
+3375,Villa Flor II Manzana 10,1.20174,-77.25636
+3380,Las Violetas,1.20187,-77.27438
+3385,Villa de los Ríos,1.20162,-77.29751
+3390,Vía la Laguna,1.2016,-77.21813
+3395,Julián Bucheli,1.2016,-77.279
+3400,Villa Flor II Manzana 15,1.20161,-77.25605
+3405,Arnulfo Guerrero,1.20024,-77.25161
+3410,Villa Flor II Manzana 19,1.20149,-77.25459
+3415,Vía la Laguna,1.20148,-77.21835
+3420,Agualongo Manzana 13,1.20159,-77.28827
+3425,Avenida Idema Carrera 8,1.20126,-77.26988
+3430,Tamasagra Calle 22B,1.20126,-77.29023
+3435,Villa Flor II M25,1.20135,-77.25499
+3440,Molinos Nariño,1.20138,-77.27999
+3445,Salomón,1.20134,-77.27069
+3450,Tamasagra II Manzana 1,1.2014,-77.29
+3455,Las Mercedes Carrera 3,1.20117,-77.26341
+3460,Villa Flor II Carrera 5E,1.20122,-77.25896
+3465,Villa Flor II Carrera 5E,1.20115,-77.25965
+3475,Calle 6A Carrera 14A,1.20106,-77.28308
+3485,Carrera 15 Calle 5,1.20103,-77.28365
+3490,Venecia,1.20097,-77.26977
+3495,Las Mercedes Calle 20A,1.20103,-77.26311
+3500,Tamasagra Manzana 27,1.2009,-77.29347
+3505,Vía la Laguna,1.20095,-77.22318
+3515,IEM Libertad,1.20096,-77.28022
+3520,IEM Libertad,1.2009,-77.28009
+3525,Bernal,1.20096,-77.26547
+3530,Tamasagra Manzana 27,1.20069,-77.29352
+3535,Las Mercedes Carrera 1,1.20083,-77.26134
+3540,Villa Flor II Calle 20B,1.20109,-77.25715
+3550,Avenida Chile - Venecia,1.20068,-77.27111
+3555,Tamasagra Manzana 41,1.20043,-77.2929
+3560,Villa Flor II Calle 20A,1.20061,-77.25708
+3565,Las Mercedes Carrera 2A,1.20055,-77.26068
+3570,Villa Flor II Calle 20A,1.20052,-77.25808
+3580,Carrera 15 Calle 1A,1.2002,-77.28595
+3585,Villa Flor II Calle 20A Cra 8C Este,1.20036,-77.25613
+3590,Popular,1.20029,-77.24702
+3595,Calle 1A Sur,1.20024,-77.28613
+3600,Popular,1.20044,-77.2475
+3605,Emssanar,1.20013,-77.30531
+3610,Tamasagra Manzana 55,1.20019,-77.29129
+3615,Terminal Mixto,1.2001,-77.27235
+3620,Iglesia del Carmen,1.2,-77.26401
+3630,Emssanar,1.19987,-77.30545
+3635,Los Elíseos,1.19971,-77.26776
+3640,Betania,1.20008,-77.25963
+3645,Las Lunas Carrera 9,1.20015,-77.2734
+3650,Carrera 14 Calle 4A,1.19989,-77.28461
+3655,Estadio Libertad,1.19991,-77.27837
+3660,Carrera 13 Calle 6B,1.19973,-77.28147
+3665,Betania,1.19983,-77.26085
+3670,Avenida Chile Potrerillo,1.2,-77.27202
+3675,Carrera 14 Calle 4A,1.19975,-77.28478
+3680,El Tejar,1.19979,-77.26442
+3685,Rincón Colonial,1.19984,-77.2661
+3690,Madrigal,1.19946,-77.26766
+3695,Terminal de Transportes,1.19937,-77.2693
+3700,Carrera 13 Calle 6A,1.1994,-77.28155
+3705,Venecia Carrera 8,1.19903,-77.27086
+3710,Altos de las Mercedes,1.19912,-77.2948
+3715,Calle 20 Carrera 7B Este,1.19931,-77.25765
+3720,Escuela Tamasagra,1.19923,-77.29228
+3730,Las Lunas Carrera 9 Calle 13,1.19901,-77.27476
+3735,CORPOICA,1.19888,-77.30574
+3740,Estadio Libertad,1.19857,-77.2772
+3745,Altos de las Mercedes,1.19876,-77.29521
+3750,Mercado El Tejar,1.19836,-77.26321
+3755,CORPOICA,1.19833,-77.3057
+3760,El Progreso Calle 13,1.19859,-77.27508
+3765,Calle 1 Sur Carrera 13,1.19852,-77.28607
+3770,Canchala,1.19855,-77.25702
+3780,Canchala,1.19875,-77.25718
+3785,Terminal de Transportes,1.19876,-77.26958
+3790,Lorenzo Carrera 1,1.19849,-77.2657
+3795,Potrerillo Carrera 7B,1.19847,-77.27283
+3800,Altamira,1.19867,-77.29571
+3805,La Palma,1.19833,-77.29339
+3810,Lorenzo Carrera 3,1.19852,-77.2659
+3815,La Palma,1.19858,-77.29299
+3820,Estadio Libertad,1.19776,-77.27893
+3825,Laureano Gómez,1.19843,-77.2663
+3835,Granada,1.19814,-77.2842
+3840,San Juan de los Pastos,1.19815,-77.2624
+3845,La Posada Potrerillo,1.19815,-77.27232
+3850,Quito López III,1.19773,-77.28446
+3855,Estadio Libertad,1.19763,-77.2787
+3860,Estadio Libertad,1.19779,-77.27707
+3865,Granada Calle 3A,1.19745,-77.28406
+3870,Lorenzo,1.19773,-77.26349
+3875,Jardínes de las Mercedes,1.19736,-77.28551
+3880,Lorenzo Carrera 4 Este,1.19755,-77.26363
+3890,Vía Mocondino,1.19756,-77.25528
+3895,Vía Mocondino,1.19757,-77.25555
+3900,Cantarana Calle 17A,1.1975,-77.26712
+3905,Lorenzo Carrera 1E,1.19736,-77.26526
+3910,Calle 14 Carrera 7A,1.19733,-77.27409
+3920,Jardínes de las Mercedes,1.19746,-77.28516
+3925,Villa del Río,1.19726,-77.27529
+3930,Carrera 6E Calle 17,1.19717,-77.26301
+3935,Granada Manzana I,1.19716,-77.28377
+3940,Vía Mocondino,1.19677,-77.2572
+3945,Vía la Laguna,1.19729,-77.24122
+3950,Carrera 6E Calle 17,1.19693,-77.26302
+3955,Carrera 3 Calle 16,1.19678,-77.26702
+3960,La Paz Carrera 8 Este,1.19682,-77.2619
+3965,Lorenzo Carrera 1 Este,1.19686,-77.26572
+3970,Calle 17A Carrera 3 Este,1.19665,-77.26503
+3975,Vía Mocondino,1.19668,-77.25696
+3980,Alto del Campo,1.19667,-77.26178
+3985,Calle 17A Carrera 2 Este,1.19637,-77.26453
+3990,Lorenzo Carrera 5E,1.19633,-77.26398
+3995,Chapal Carrera 6,1.19592,-77.27909
+4000,Iglesia Mocondino,1.19595,-77.24891
+4005,La Paz,1.19646,-77.26085
+4010,Vía Mocondino,1.19599,-77.25524
+4015,Mocondino,1.19595,-77.25155
+4020,Dolores,1.19583,-77.2392
+4025,Iglesia Mocondino,1.19595,-77.24914
+4030,Vía Mocondino,1.19596,-77.25567
+4035,Cantarana Calle 15,1.19572,-77.26828
+4040,Carrera 2 Este Calle 16,1.1957,-77.26554
+4045,Patinódromo,1.19575,-77.29779
+4050,Mocondino,1.19577,-77.25181
+4055,San Sebastián,1.19589,-77.28491
+4060,Santa Clara,1.1956,-77.27317
+4065,Patinódromo,1.19513,-77.29808
+4070,Bomberos Miraflores,1.19528,-77.26586
+4075,San Sebastián,1.19545,-77.28509
+4080,Granada Manzana M,1.19519,-77.28308
+4085,Carrera 6 Este Calle 16,1.19501,-77.26381
+4090,Chapal Carrera 5,1.19498,-77.27897
+4095,CAI Miraflores,1.19467,-77.26565
+4100,Santa Clara Calle 16 Carrera 4,1.19534,-77.27207
+4105,Dolores,1.19471,-77.24034
+4110,Granada Manzana M,1.19491,-77.28316
+4115,Villa Docente,1.1947,-77.26416
+4120,Puertas del Sol,1.19432,-77.26756
+4125,Carrera 2 Este Diagonal 16D,1.19456,-77.26608
+4130,Diagonal 16C Carrera 1,1.19436,-77.26746
+4135,Colegio Ciudad de Pasto,1.19427,-77.26983
+4140,CAI CCP,1.19438,-77.26934
+4145,San Martín Carrera 4,1.19423,-77.27423
+4150,Obonuco,1.19416,-77.30384
+4155,Puertas del Sol,1.19423,-77.26914
+4160,Colegio Ciudad de Pasto,1.19422,-77.27089
+4165,San Martín Calle 13,1.19394,-77.27311
+4170,Miraflores Carrera 3E,1.19375,-77.26502
+4175,Miraflores,1.19413,-77.26635
+4180,Colegio Ciudad de Pasto,1.19388,-77.27175
+4185,Gilberto Pabón,1.19384,-77.28651
+4190,Diagonal 16C Miraflores,1.19387,-77.26604
+4195,Mocondino,1.19376,-77.24651
+4200,Obonuco,1.19305,-77.30217
+4205,Escuela Miraflores,1.19381,-77.26617
+4210,Obonuco,1.19339,-77.30141
+4215,Obonuco,1.19366,-77.30676
+4220,Luis Carlos Galán,1.1936,-77.28495
+4225,Luis Carlos Galán,1.19373,-77.28519
+4230,Dolores,1.19361,-77.24091
+4235,San Miguel de Jongovito,1.19362,-77.28677
+4240,Mocondino,1.19367,-77.24625
+4245,Colegio Ciudad de Pasto,1.19336,-77.27182
+4250,Miraflores Carrera 5E,1.19344,-77.26478
+4255,Chapal Carrera 4,1.19326,-77.27937
+4260,Instituto Escolar Obonuco,1.19335,-77.30439
+4265,Carrera 4 Calle 12C,1.19333,-77.27414
+4270,Atención Integral Obonuco,1.19327,-77.30664
+4275,Chapal Carrera 4,1.19385,-77.27909
+4280,La Rosa,1.1932,-77.27338
+4285,Gilberto Pabón,1.19326,-77.28603
+4290,Iglesia Miraflores,1.19306,-77.26665
+4295,El Pilar Calle 12B,1.19298,-77.27624
+4300,San Carlos,1.19303,-77.28389
+4305,Carrera 4 Calle 12E,1.19292,-77.27602
+4310,Escuela 12 de Octubre,1.1928,-77.26831
+4315,Chambú,1.19176,-77.27231
+4320,Santa Rosa de Lima,1.19307,-77.2741
+4325,Santa Anita,1.19283,-77.28419
+4330,Carrera 4 Calle 12A,1.19268,-77.27791
+4335,Miraflores Carrera 7E,1.19234,-77.26377
+4340,La Rosa Diagonal 12B,1.19261,-77.27508
+4345,Carrera 3 Este Calle 16A,1.19232,-77.26652
+4350,Iglesia Dolores,1.19225,-77.24188
+4355,La Victoria,1.19193,-77.26413
+4360,Obonuco,1.19184,-77.30245
+4365,Vía Jongovito,1.19191,-77.28868
+4370,Dolores,1.19208,-77.24156
+4375,La Minga Carrera 2,1.19174,-77.27023
+4380,Diagonal 16A 3 Este,1.19167,-77.26607
+4385,Vía Jongovito,1.19172,-77.28873
+4390,La Minga Manzana 4,1.19163,-77.27012
+4395,Obonuco,1.19212,-77.30559
+4400,Chambú Manzana 21,1.19151,-77.27312
+4405,La Minga Manzana 24,1.19141,-77.27196
+4410,La Rosa Diagonal 11C,1.19162,-77.27724
+4415,Chambú Manzana 15,1.19136,-77.27375
+4420,El Porvenir,1.19141,-77.26314
+4425,La Minga,1.19145,-77.27
+4430,La Rosa Diagonal 11B,1.19127,-77.27787
+4435,Mocondino,1.19119,-77.24552
+4440,Chambú Manzana 22,1.19099,-77.27311
+4445,La Minga Manzana 22,1.19095,-77.27194
+4450,Dolores,1.19098,-77.24341
+4455,El Rosario Carrera 12E,1.19109,-77.263
+4460,Mocondino,1.19062,-77.24545
+4465,Chambú Manzana 31,1.19046,-77.27433
+4470,Corpominga,1.19051,-77.24479
+4475,Chambú Manzana 1,1.19049,-77.27737
+4480,Jongovito,1.19019,-77.29128
+4485,Chambú Manzana 1,1.19028,-77.27722
+4490,Chambú Manzana 48,1.19008,-77.27297
+4495,Chambú Manzana 35,1.1901,-77.27611
+4500,Jongovito,1.18987,-77.29162
+4505,Parroquia Espíritu Santo,1.18951,-77.27472
+4510,La Minga,1.18958,-77.27104
+4515,La Minga,1.18946,-77.27124
+4520,Chambú Manzana 39,1.18935,-77.27439
+4525,El Rosario Diagonal 16,1.18908,-77.26249
+4530,Chambú Manzana 42,1.18918,-77.27512
+4535,Jongovito,1.18898,-77.29346
+4540,Jamondino,1.189,-77.26261
+4545,Mocondino,1.18867,-77.24614
+4550,Chambú Manzana 45,1.18869,-77.27404
+4555,Jongovito,1.18865,-77.29403
+4560,Mocondino,1.18851,-77.24583
+4565,Jamondino,1.188,-77.26135
+4570,Jongovito,1.18794,-77.29596
+4575,Jamondino,1.18784,-77.26132
+4580,Jongovito,1.18761,-77.29635
+4585,Chambú Manzana 55,1.18725,-77.27332
+4590,Chambú Manzana 56,1.18713,-77.27364
+4595,Jamondino,1.18668,-77.25982
+4600,Jongovito,1.18691,-77.29773
+4605,Jamondino,1.18669,-77.2627
+4610,Chambú Carrera 3E,1.18673,-77.27395
+4615,Jamondino,1.1868,-77.26011
+4620,Mocondino alto,1.18669,-77.24438
+4625,Mocondino Alto,1.18649,-77.24547
+4630,Mocondino Alto,1.18652,-77.24456
+4635,Vía perimetral,1.18638,-77.24555
+4640,Jamondino,1.18612,-77.263
+4645,Mocondino Alto,1.18631,-77.24524
+4650,Jamondino,1.18622,-77.26128
+4655,Altos de Chapalito,1.18602,-77.27236
+4660,Jamondino,1.18619,-77.26151
+4665,Altos de Chapalito,1.18598,-77.27228
+4670,Chapalito Carrera 4B Este,1.18566,-77.27282
+4675,Altos de Chapalito,1.18543,-77.27193
+4680,Jamondino,1.18543,-77.26245
+4685,Mocondino Alto,1.185,-77.24228
+4690,Mocondino Alto,1.18504,-77.2426
+4695,Jamondino,1.1848,-77.26164
+4700,Mocondino Alto,1.18428,-77.24155
+4705,Jamondino,1.18426,-77.26032
+4710,Jamondino,1.18401,-77.26049
+4715,Jamondino,1.18199,-77.25808
+4720,Jamondino,1.1817,-77.25765
+4725,Jamondino Alto,1.17924,-77.25527
+4730,Catambuco,1.16627,-77.29973
+4735,Coba Negra,1.148,-77.34003
+5005,Cabrera,1.215308,-77.214438
+5015,Tescual,1.2365,-77.2762
+5020,Vía Gualmatán,1.18266,-77.3021
+5025,Vía Gualmatán,1.18469,-77.30091
+5030,Vía Gualmatán,1.17339,-77.31464
+5035,Gualmatán,1.17207,-77.31803
+5045,Vía Gualmatán,1.17304,-77.31572
+5055,Catambuco,1.16594,-77.29938
+5060,Parque de Catambuco,1.16612,-77.29909
+5065,Catambuco,1.16716,-77.29195
+5070,Catambuco,1.1668,-77.29577
+5075,Catambuco,1.16631,-77.29814
+5080,Catambuco,1.16487,-77.2994
+5085,Catambuco,1.16417,-77.29914
+5090,Catambuco,1.16636,-77.29743
+5095,Catambuco,1.16677,-77.29534
+6000,Catambuco,1.16698,-77.29201
+6005,Carrera 22 Av. Santander,1.21345,-77.27515
+6010,Jongovito,1.18671,-77.29842
+6020,Puente Tabla,1.23788,-77.23633
+6035,Campo Verde,1.20801,-77.25991
+6045,Corponariño,1.20975,-77.25714
+6055,Vía Gualmatán,1.18537,-77.30026
