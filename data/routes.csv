@@ -1,0 +1,26 @@
+route_id,short_name,name,official_name_2021,operator_2021,waypoints
+C01,C1,Obonuco - Altos de Chapalito,Mosquera Obonuco - Altos Chapalito,Cootranur,4665=Altos de Chapalito
+C02,C2,Altavista - La Paz,Balcones De La Pradera - La Paz,Americana,4005=La Paz
+C03,C3,Gilberto Pabón - Arnulfo Guerrero,Luis Carlos Galán - Arnulfo Guerrero,Americana,3405=Arnulfo Guerrero
+C04,C4,Jongovito / Gualmatán - Miraflores,Jongovito - Porvenir,Autobuses del Sur,4175=Miraflores
+C05,C5,Puente Tabla / Variante Daza - Briceño,Variante Buesaquillo - U de Nariño,Americana,1035=Briceño
+C06,C6,Catambuco / Coba Negra - CAM Anganoy,Catambuco - CAM Anganoy,Tesa,2455=CAM Anganoy
+C07,C7,Anganoy - Altos de Chapalito,San Juan De Anganoy - Altos Chapalito,Cootranur,4675=Altos de Chapalito
+C08,C8,Cujacal / Puente Tabla - San Martín,Cujacal - Cra4 La Rosa,Tesa,4145=San Martín
+C09,C9,Villa Nueva - Briceño,Aranda - U de Nariño,Americana,1030=Briceño
+C10,C10,Jamondino - Briceño,Jamondino - Briceño,Autobuses del Sur,1140=Briceño
+C11,C11,Villa Nueva - Mocondino,Aranda - Mocondino,Americana,4700=Mocondino
+C12a,C12A,Briceño - San Ezequiel - San Martín,Briceño - San Ezequiel,Autobuses del Sur,1825=San Ezequiel;4165=San Martín
+C12b,C12B,Briceño - San Martín - Villa Colombia,San Ezequiel - Briceño,Americana,4265=San Martín;1830=Villa Colombia
+C13,C13,Santa Mónica - Santa Rita,Santa Mónica - Santa Rita,Cootranur,1145=Santa Rita
+C14,C14,Daza - Lorenzo,Morasurco Daza - Lorenzo,Tesa,3870=Lorenzo
+C15,C15,Villa Nueva - Obonuco,Villanueva - Obonuco,Cootranur,4215=Obonuco
+C16,C16A,La Laguna - Anganoy - Cabrera,Cabrera Laguna - Anganoy,Americana,2290=Anganoy
+C16b,C16B,Cabrera - Anganoy - La Laguna,Cabrera Laguna - Anganoy,Americana,2290=Anganoy
+E01,E1,Dolores - Universidad de Nariño,Dolores - U de Nariño,Cootranur,1265=Universidad de Nariño
+E02,E2,Altos de Chapalito - Universidad de Nariño,Altos De Chapalito - U de Nariño,Americana,1245=Universidad de Nariño
+E03,E3,Altamira - San Ezequiel,Altamira - San Ezequiel,Americana,1910=San Ezequiel
+E04,E4,Genoy - Jamondino,Genoy - Jamondino,Autobuses del Sur,4710=Jamondino
+E05,E5,Catambuco - Briceño,Catambuco - Briceño,Cootranur,1015=Briceño
+E06,E6,Sindagua - Mariluz,Sindagua Veracruz - Mariluz I,Tesa,1895=Mariluz
+E07,E7,Sol de Oriente / Tescual - CAM Anganoy,San Antonio De Aranda - Rosales,Tesa,2475=CAM Anganoy
