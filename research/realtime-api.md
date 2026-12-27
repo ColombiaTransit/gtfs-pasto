@@ -1,6 +1,6 @@
 # Ruti SETP 2.0.0 — realtime API research
 
-Status: parked pending evidence of live services (2026-11-25).
+Status: parked pending evidence of live services (2026-11-25). See the [27 December four-version follow-up](ruti-realtime-2026-12-27.md) for updated HTTP evidence and the static pattern crosswalk.
 
 ## Static evidence
 

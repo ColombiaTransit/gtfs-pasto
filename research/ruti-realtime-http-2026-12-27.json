@@ -1,0 +1,60 @@
+[
+  {
+    "name": "line_C1",
+    "url": "http://181.49.177.91:8086/if/rs/pasto/line/1000000388",
+    "failure": "TimeoutError",
+    "note": "Earlier request this session; exact timestamp not retained."
+  },
+  {
+    "name": "line_C2",
+    "start_utc": "2026-12-27T08:50:14.174460+00:00",
+    "url": "http://181.49.177.91:8086/if/rs/pasto/line/1000000385",
+    "status": 200,
+    "bytes": 15,
+    "content_type": "application/json",
+    "json_type": "dict",
+    "top_level_keys": [
+      "services"
+    ],
+    "services_count": 0,
+    "services_field_names": [],
+    "end_utc": "2026-12-27T08:50:18.551781+00:00"
+  },
+  {
+    "name": "cms",
+    "start_utc": "2026-12-27T08:50:14.175668+00:00",
+    "url": "https://cms-ruti-set.onrender.com/api/app-rutis",
+    "status": 404,
+    "end_utc": "2026-12-27T08:50:17.134941+00:00"
+  },
+  {
+    "name": "line_E4",
+    "start_utc": "2026-12-27T08:50:44.348234+00:00",
+    "url": "http://181.49.177.91:8086/if/rs/pasto/line/1000000375",
+    "status": 200,
+    "bytes": 15,
+    "content_type": "application/json",
+    "json_type": "dict",
+    "top_level_keys": [
+      "services"
+    ],
+    "services_count": 0,
+    "services_field_names": [],
+    "end_utc": "2026-12-27T08:50:47.181093+00:00"
+  },
+  {
+    "name": "stop_candidate",
+    "start_utc": "2026-12-27T08:50:44.349234+00:00",
+    "url": "http://181.49.177.91:8086/if/rs/pasto/stop/1650",
+    "status": 200,
+    "bytes": 15,
+    "content_type": "application/json",
+    "json_type": "dict",
+    "top_level_keys": [
+      "services"
+    ],
+    "services_count": 0,
+    "services_field_names": [],
+    "end_utc": "2026-12-27T08:50:47.127895+00:00"
+  }
+]

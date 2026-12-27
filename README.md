@@ -19,6 +19,8 @@ This writes `build/gtfs-pasto.zip` from the tables in `data/`. The calendar cove
 
 ## Research
 
+- [RUTI GTFS-Realtime follow-up (27 December 2026)](research/ruti-realtime-2026-12-27.md) and [original API research](research/realtime-api.md)
+
 - [Operators and fleet, December 2026](research/operators-2026-12-22.md): the Tesa routes
 - [Headway and run time scenario](research/runtime-frequency-scenario.md)
 - [Cootranur's published departures](research/operator-schedule-evidence-2026-12-12.md)
